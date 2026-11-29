@@ -18,20 +18,21 @@ import {
   Pill,
   Syringe,
   Stethoscope,
+  Home,
   Filter,
   ArrowRight,
-  ChevronRight,
   Phone,
   Clock
 } from 'lucide-react';
 
 const DEPARTMENT_TABS = [
-  { id: 'all', label: 'All 15 Departments' },
+  { id: 'all', label: `All ${SERVICE_CATEGORIES.length} Departments` },
   { id: 'fertility', label: 'Fertility & Reproductive' },
   { id: 'womens', label: "Women's & Maternity" },
   { id: 'surgical', label: 'Surgical & Laparoscopy' },
   { id: 'diagnostics', label: 'Diagnostics, Labs & USG' },
-  { id: 'facilities', label: 'Hospital Facilities & Pharmacy' }
+  { id: 'specialities', label: 'Medical Specialities' },
+  { id: 'facilities', label: 'Pharmacy, Vaccination & Home Care' }
 ];
 
 export const Services: React.FC = () => {
@@ -55,6 +56,7 @@ export const Services: React.FC = () => {
       case "Pill": return <Pill className={className} />;
       case "Syringe": return <Syringe className={className} />;
       case "Stethoscope": return <Stethoscope className={className} />;
+      case "Home": return <Home className={className} />;
       default: return <Activity className={className} />;
     }
   };
@@ -63,7 +65,7 @@ export const Services: React.FC = () => {
     <>
       <MetaTags
         title="Services & Specialities Directory - Ezhil Hospital & Fertility Centre"
-        description="Explore the complete master directory of all 15 clinical departments at Ezhil Hospital & Fertility Centre, Dharmapuri. Click through to individual pages for IVF, Gynaecology, Maternity, Surgery, Ultrasound, and Facilities."
+        description={`Explore the complete master directory of all ${SERVICE_CATEGORIES.length} clinical departments at Ezhil Hospital & Fertility Centre, Dharmapuri. Click through to individual pages for IVF, Gynaecology, Maternity, Surgery, Diagnostics, Lakshmi Scans, Pharmacy, ENT, Oncology, Diabetology, Vaccination, and Home Care.`}
         canonicalPath="/services"
       />
 
@@ -91,13 +93,13 @@ export const Services: React.FC = () => {
             </h1>
 
             <p className="text-blue-100 text-base sm:text-lg leading-relaxed drop-shadow-sm">
-              Discover our 15 dedicated clinical departments. Select any category card below to view its full services list, specialized procedures, and clinical guides.
+              Discover our {SERVICE_CATEGORIES.length} dedicated clinical departments. Select any category card below to view its full services list, specialized procedures, and clinical guides.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90">
               <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
                 <ShieldCheck className="w-4 h-4 text-pink-300" />
-                <span>15 Individual Department Pages</span>
+                <span>{SERVICE_CATEGORIES.length} Individual Department Pages</span>
               </div>
               <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
                 <Clock className="w-4 h-4 text-pink-300" />
@@ -230,7 +232,7 @@ export const Services: React.FC = () => {
                     to={`/services/${category.slug}`}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 hover:bg-[#B51B83] text-[#1538B8] hover:text-white font-extrabold text-xs uppercase tracking-wider border border-slate-200/80 hover:border-[#B51B83] shadow-2xs hover:shadow-md transition-all duration-200 group/btn"
                   >
-                    <span>Explore Department Page</span>
+                    <span>Explore Services</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 </div>

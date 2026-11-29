@@ -8,6 +8,7 @@ import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Services } from './pages/Services';
 import { ServiceCategoryDetail } from './pages/ServiceCategoryDetail';
+import { OtherSpecialitiesLegacy } from './pages/OtherSpecialitiesLegacy';
 import { CausesOfInfertility } from './pages/CausesOfInfertility';
 import { FertilityEvaluation } from './pages/FertilityEvaluation';
 import { EndometriosisInfertility } from './pages/EndometriosisInfertility';
@@ -47,7 +48,7 @@ export const App: React.FC = () => {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
 
-            {/* 15 Individual Service Category Routes */}
+            {/* Individual Service Category Routes */}
             <Route path="/services/fertility-ivf" element={<ServiceCategoryDetail forcedSlug="fertility-ivf" />} />
             <Route path="/services/gynaecology-womens-health" element={<ServiceCategoryDetail forcedSlug="gynaecology-womens-health" />} />
             <Route path="/services/obstetrics-maternity" element={<ServiceCategoryDetail forcedSlug="obstetrics-maternity" />} />
@@ -55,6 +56,7 @@ export const App: React.FC = () => {
             <Route path="/services/family-planning" element={<ServiceCategoryDetail forcedSlug="family-planning" />} />
             <Route path="/services/cardiology" element={<ServiceCategoryDetail forcedSlug="cardiology" />} />
             <Route path="/services/paediatrics-neonatal" element={<ServiceCategoryDetail forcedSlug="paediatrics-neonatal" />} />
+            <Route path="/services/diagnostics" element={<ServiceCategoryDetail forcedSlug="diagnostics" />} />
             <Route path="/services/laboratory" element={<ServiceCategoryDetail forcedSlug="laboratory" />} />
             <Route path="/services/ultrasound" element={<ServiceCategoryDetail forcedSlug="ultrasound" />} />
             <Route path="/services/operation-theatre" element={<ServiceCategoryDetail forcedSlug="operation-theatre" />} />
@@ -62,7 +64,11 @@ export const App: React.FC = () => {
             <Route path="/services/opd-reception" element={<ServiceCategoryDetail forcedSlug="opd-reception" />} />
             <Route path="/services/pharmacy" element={<ServiceCategoryDetail forcedSlug="pharmacy" />} />
             <Route path="/services/vaccination" element={<ServiceCategoryDetail forcedSlug="vaccination" />} />
-            <Route path="/services/other-specialities" element={<ServiceCategoryDetail forcedSlug="other-specialities" />} />
+            <Route path="/services/ent" element={<ServiceCategoryDetail forcedSlug="ent" />} />
+            <Route path="/services/oncology" element={<ServiceCategoryDetail forcedSlug="oncology" />} />
+            <Route path="/services/diabetology" element={<ServiceCategoryDetail forcedSlug="diabetology" />} />
+            <Route path="/services/home-care" element={<ServiceCategoryDetail forcedSlug="home-care" />} />
+            <Route path="/services/other-specialities" element={<OtherSpecialitiesLegacy />} />
 
             {/* Dynamic slug route fallback */}
             <Route path="/services/:slug" element={<ServiceCategoryDetail />} />

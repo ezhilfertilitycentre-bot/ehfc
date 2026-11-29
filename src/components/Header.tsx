@@ -33,14 +33,18 @@ export const Header: React.FC = () => {
     { name: "Family Planning & Sterilisation", path: "/services/family-planning" },
     { name: "Cardiology Services", path: "/services/cardiology" },
     { name: "Paediatrics & Neonatal Care", path: "/services/paediatrics-neonatal" },
+    { name: "Diagnostics Services", path: "/services/diagnostics" },
     { name: "Laboratory Services", path: "/services/laboratory" },
-    { name: "USG & Ultrasound Services", path: "/services/ultrasound" },
+    { name: "USG & Ultrasound (Lakshmi Scans)", path: "/services/ultrasound" },
     { name: "Operation Theatre & Facilities", path: "/services/operation-theatre" },
     { name: "Inpatient Ward & Patient Care", path: "/services/inpatient-care" },
     { name: "Outpatient (OPD) & Reception", path: "/services/opd-reception" },
-    { name: "Pharmacy & Medical Store", path: "/services/pharmacy" },
+    { name: "Pharmacy Services & Medical Store", path: "/services/pharmacy" },
     { name: "Vaccination & Immunisation", path: "/services/vaccination" },
-    { name: "Other Specialities & Diagnostics", path: "/services/other-specialities" }
+    { name: "ENT Services", path: "/services/ent" },
+    { name: "Oncology Services", path: "/services/oncology" },
+    { name: "Diabetology Services", path: "/services/diabetology" },
+    { name: "Home Care Services", path: "/services/home-care" }
   ];
 
   const specialityGuides = [
@@ -98,16 +102,16 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className={`px-4 sm:px-6 lg:px-8 transition-all duration-200 ${isScrolled ? 'py-2 shadow-md' : 'py-3.5'}`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <div className={`px-3 sm:px-6 lg:px-8 transition-all duration-200 ${isScrolled ? 'py-2 shadow-md' : 'py-3 sm:py-4'}`}>
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 xl:gap-5">
           {/* Logo */}
           <Logo />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 flex-shrink-0">
             <Link
               to="/"
-              className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               Home
@@ -115,7 +119,7 @@ export const Header: React.FC = () => {
 
             <Link
               to="/about"
-              className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               About Us
@@ -129,7 +133,7 @@ export const Header: React.FC = () => {
             >
               <Link
                 to="/services"
-                className={`flex items-center gap-1 px-3 py-2 rounded-md text-sm font-semibold transition-colors ${location.pathname.startsWith('/services') ||
+                className={`flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
                   location.pathname.includes('/causes') ||
                   location.pathname.includes('/fertility-evaluation') ||
                   location.pathname.includes('/endometriosis') ||
@@ -145,12 +149,12 @@ export const Header: React.FC = () => {
 
               {/* Compact 2-Column Category Dropdown */}
               {isServicesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[620px] bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-4 mt-1 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[640px] max-h-[78vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-4 mt-1 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   {/* Top Bar: Direct Link to Master Directory */}
                   <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-slate-100">
                     <span className="text-xs font-extrabold text-[#1538B8] uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#B51B83]" />
-                      <span>15 Clinical Service Categories</span>
+                      <span>{categoryLinks.length} Clinical Service Categories</span>
                     </span>
                     <Link
                       to="/services"
@@ -167,7 +171,7 @@ export const Header: React.FC = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${isActive(item.path)
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${isActive(item.path)
                             ? 'text-[#B51B83] bg-pink-50 font-bold'
                             : 'text-slate-700 hover:text-[#1538B8] hover:bg-slate-50'
                           }`}
@@ -201,7 +205,7 @@ export const Header: React.FC = () => {
 
             <Link
               to="/contact"
-              className={`px-3 py-2 rounded-md text-sm font-semibold transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               Contact Us
@@ -209,10 +213,10 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#B51B83] hover:bg-[#9B146E] text-white px-4 py-2 rounded-lg font-bold text-sm shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-[#B51B83] hover:bg-[#9B146E] text-white px-3.5 xl:px-4 py-2 rounded-lg font-bold text-sm whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <Calendar className="w-4 h-4" />
               <span>Book Appointment</span>
@@ -222,7 +226,7 @@ export const Header: React.FC = () => {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-700 hover:text-[#B51B83] hover:bg-pink-50 focus:outline-none"
+            className="lg:hidden p-2 rounded-lg text-slate-700 hover:text-[#B51B83] hover:bg-pink-50 focus:outline-none flex-shrink-0"
             aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -256,7 +260,7 @@ export const Header: React.FC = () => {
                 onClick={() => setIsMobileServicesExpanded(!isMobileServicesExpanded)}
                 className="w-full flex items-center justify-between px-4 py-2 text-sm font-bold text-[#1538B8]"
               >
-                <span>Services &amp; Specialities (15)</span>
+                <span>Services &amp; Specialities ({categoryLinks.length})</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${isMobileServicesExpanded ? 'rotate-180' : ''}`} />
               </button>
 

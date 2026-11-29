@@ -24,6 +24,7 @@ export interface MilestoneItem {
 export const HOSPITAL_INFO = {
   name: "Ezhil Hospital & Fertility Centre",
   shortName: "Ezhil Fertility Centre",
+  founder: "Dr. Senthil Vadivu",
   tagline: "Compassionate Care. Personalised Treatment. Hope for Tomorrow.",
   slogan: "Your Health. Our Care. Your Trust.",
   location: "Harur, Dharmapuri (DT), Tamil Nadu",
@@ -57,8 +58,8 @@ export const MILESTONES: MilestoneItem[] = [
   },
   {
     year: "2013",
-    title: "Senthil Scans Established",
-    description: "Launched Senthil Scans, further expanding state-of-the-art diagnostic imaging services."
+    title: "Lakshmi Scans Established",
+    description: "Launched Lakshmi Scans, further expanding state-of-the-art diagnostic imaging services."
   },
   {
     year: "2015",

@@ -19,7 +19,7 @@ export interface ServiceCategoryData {
   slug: string;
   number: number;
   title: string;
-  departmentGroup: 'fertility' | 'womens' | 'surgical' | 'diagnostics' | 'facilities';
+  departmentGroup: 'fertility' | 'womens' | 'surgical' | 'diagnostics' | 'specialities' | 'facilities';
   tagline: string;
   shortDesc: string;
   fullOverview: string[];
@@ -156,7 +156,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     shortDesc: "Complete antenatal care, regular growth ultrasound monitoring, comfortable labour suites, and warm postnatal recovery support.",
     fullOverview: [
       "The arrival of a new family member is one of life's most precious milestones. At Ezhil Hospital, our maternity unit ensures both expectant mothers and their babies receive compassionate, round-the-clock medical attention throughout pregnancy, labour, delivery, and postpartum healing.",
-      "We provide scheduled antenatal checkups, high-resolution obstetric ultrasound scans via Senthil Scans, nutritional guidance, pain management during labour, and dedicated neonatal stabilization right at delivery."
+      "We provide scheduled antenatal checkups, high-resolution obstetric ultrasound scans via Lakshmi Scans, nutritional guidance, pain management during labour, and dedicated neonatal stabilization right at delivery."
     ],
     image: "/images/maternity-care.jpg",
     iconName: "Baby",
@@ -334,7 +334,7 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         desc: "Personalized medical management and lifestyle recommendations for managing high blood pressure and cardiac risks."
       }
     ],
-    relatedCategorySlugs: ["laboratory", "opd-reception", "other-specialities"]
+    relatedCategorySlugs: ["laboratory", "diagnostics", "opd-reception"]
   },
   {
     slug: "paediatrics-neonatal",
@@ -434,18 +434,18 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
   {
     slug: "ultrasound",
     number: 9,
-    title: "USG, Ultrasound & Imaging Services",
+    title: "USG & Ultrasound Services (Lakshmi Scans)",
     departmentGroup: "diagnostics",
-    tagline: "High-Resolution Pelvic, Abdominal, Fetal Imaging & X-ray (Senthil Scans)",
-    shortDesc: "Equipped with Senthil Scans for high-precision diagnostic ultrasound, follicular ovulation tracking, comprehensive pregnancy scans, and X-ray imaging.",
+    tagline: "High-Resolution Pelvic, Abdominal & Fetal Ultrasound Imaging (Lakshmi Scans)",
+    shortDesc: "Equipped with Lakshmi Scans for high-precision diagnostic ultrasound, follicular ovulation tracking, and comprehensive pregnancy scans.",
     fullOverview: [
-      "Ultrasound is an indispensable, non-invasive imaging modality for both obstetrics and reproductive medicine. Through our diagnostic facility, Senthil Scans, Ezhil Hospital provides high-resolution transvaginal, transabdominal, and Doppler ultrasonography.",
-      "From detailed fertility follicular tracking during IUI/IVF cycles to first-trimester NT scans, mid-trimester anomaly scans, and fetal growth monitoring, our scan department delivers clear diagnostic clarity.",
-      "In addition to ultrasound services, we offer diagnostic X-ray (plain radiography) for relevant clinical indications as directed by the treating physician."
+      "Ultrasound is an indispensable, non-invasive imaging modality for both obstetrics and reproductive medicine. Through our diagnostic facility, Lakshmi Scans, Ezhil Hospital provides high-resolution transvaginal, transabdominal, and Doppler ultrasonography.",
+      "From detailed fertility follicular tracking during IUI/IVF cycles to first-trimester NT scans, mid-trimester anomaly scans, and fetal growth monitoring, Lakshmi Scans delivers clear diagnostic clarity.",
+      "For X-ray radiography, 12-lead ECG, and in-house laboratory investigations, please also see our dedicated Diagnostics Services department."
     ],
     image: "/images/ultrasound-scan.jpg",
     iconName: "Activity",
-    badge: "Senthil Scans",
+    badge: "Lakshmi Scans",
     services: [
       { name: "Abdominal Ultrasound" },
       { name: "Obstetric Ultrasound" },
@@ -453,21 +453,17 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
       { name: "Follicular Study (Ovulation Tracking)" },
       { name: "NT (Nuchal Translucency) Scan" },
       { name: "Anomaly Scan" },
-      { name: "X-ray", note: "Diagnostic radiography for relevant clinical indications" },
+      { name: "X-ray (via Diagnostics Wing)", note: "Diagnostic radiography for relevant clinical indications" },
       { name: "Echo Scan", note: "Specific scan modality and schedule confirmed upon request", isSubjectToConfirmation: true }
     ],
     clinicalHighlights: [
       {
         title: "Follicular Monitoring (Ovulation Tracking)",
-        desc: "Serial high-resolution pelvic ultrasound scans to track follicular growth and endometrial thickness during natural and stimulated cycles."
+        desc: "Serial high-resolution pelvic ultrasound scans at Lakshmi Scans to track follicular growth and endometrial thickness during natural and stimulated cycles."
       },
       {
         title: "Comprehensive Fetal Anomaly Scans",
         desc: "Systematic anatomical evaluation between 18–22 weeks to assess fetal organ development, spine, heart, and placenta location."
-      },
-      {
-        title: "X-ray (Diagnostic Radiography)",
-        desc: "Plain radiography for relevant clinical indications, supporting pre-operative assessment, chest imaging, and orthopaedic or abdominal evaluation as directed by the treating physician."
       },
       {
         title: "Abdominal & Pelvic Pathology Imaging",
@@ -478,10 +474,10 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
       {
         title: "Pelvic & Follicular Ultrasound Diagnostics",
         path: "/fertility-evaluation",
-        desc: "Explore how high-resolution ultrasound imaging forms the foundation of our fertility evaluations."
+        desc: "Explore how high-resolution ultrasound imaging at Lakshmi Scans forms the foundation of our fertility evaluations."
       }
     ],
-    relatedCategorySlugs: ["fertility-ivf", "obstetrics-maternity", "laboratory"]
+    relatedCategorySlugs: ["fertility-ivf", "obstetrics-maternity", "diagnostics"]
   },
   {
     slug: "operation-theatre",
@@ -599,40 +595,41 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
         desc: "Continuous access to certified RO purified drinking water and well-maintained patient restrooms."
       }
     ],
-    relatedCategorySlugs: ["pharmacy", "inpatient-care", "other-specialities"]
+    relatedCategorySlugs: ["pharmacy", "inpatient-care", "diagnostics"]
   },
   {
     slug: "pharmacy",
     number: 13,
-    title: "Pharmacy & Medical Store",
+    title: "Pharmacy Services & Medical Store",
     departmentGroup: "facilities",
-    tagline: "Authentic, Quality-Assured Medicines & Cold Storage",
-    shortDesc: "In-house pharmacy stocking licensed prescription medications, specialized fertility drugs, and temperature-controlled cold-chain storage.",
+    tagline: "Licensed In-House Pharmacy, Medicine Availability & Storage Care",
+    shortDesc: "Dedicated in-house pharmacy and medical store providing quality-assured prescription medicines, with temperature-controlled storage where applicable.",
     fullOverview: [
-      "Fertility medications, hormonal injections, antibiotics, and surgical recovery drugs require impeccable storage conditions to remain fully potent. Ezhil Hospital operates a licensed in-house medical store ensuring immediate availability of prescribed pharmaceuticals.",
-      "We maintain specialized medical refrigeration units for temperature-sensitive gonadotropin injections, vaccines, and biologics, ensuring complete cold-chain integrity from receipt to patient administration."
+      "Timely access to genuine, properly stored medication is essential for fertility treatment, maternity care, and surgical recovery. Ezhil Hospital operates an in-house pharmacy and medical store so patients can conveniently collect prescribed medicines on-site.",
+      "Our pharmacy stocks quality-assured medicines from standard licensed sources, and maintains refrigerated storage support for temperature-sensitive medicines, vaccines, and injections where applicable and confirmed."
     ],
     image: "/images/hospital-pharmacy.jpg",
     iconName: "Pill",
-    badge: "In-House Pharmacy",
+    badge: "Pharmacy Services",
     services: [
-      { name: "Wide Range of Prescription Medicines" },
-      { name: "Quality-Assured Medicines from Standard Sources" },
-      { name: "Refrigerated Storage for Temperature-Sensitive Medicines" },
-      { name: "Vaccine & Injection Storage, where applicable" }
+      { name: "Pharmacy & Medical Store", note: "In-house licensed pharmacy supporting outpatient and inpatient prescriptions" },
+      { name: "Availability of Medicines", note: "Quality-assured medicines sourced from standard licensed pharmaceutical suppliers" },
+      { name: "Refrigerated Storage for Temperature-Sensitive Medicines", note: "Cold-storage support where confirmed and clinically indicated; specific cold-chain stock confirmed at the pharmacy desk", isSubjectToConfirmation: true },
+      { name: "Vaccine & Injection Storage, where applicable", note: "Stored under appropriate temperature protocols where applicable", isSubjectToConfirmation: true }
     ],
+    verificationNote: "Specific medicine availability, refrigerated storage items, and vaccine stock are confirmed directly with the hospital pharmacy desk.",
     clinicalHighlights: [
       {
-        title: "Cold-Chain Integrity",
-        desc: "Calibrated medical refrigerators with temperature logging to preserve sensitive fertility hormones, insulin, and vaccines."
+        title: "In-House Medical Store Access",
+        desc: "Conveniently located within the hospital premises for prompt dispensing after OPD consultations, maternity visits, or surgical discharge."
       },
       {
-        title: "Genuine Licensed Sourcing",
-        desc: "Direct procurement from verified pharmaceutical distributors ensures authentic, uncompromised medicines for every patient."
+        title: "Quality-Assured Medicine Sourcing",
+        desc: "Procurement from verified, licensed pharmaceutical distributors to support safe and reliable patient care."
       },
       {
-        title: "Immediate Inpatient & OPD Access",
-        desc: "Conveniently located within the hospital premises for quick collection following doctor consultations or surgical discharge."
+        title: "Temperature-Controlled Storage Support",
+        desc: "Refrigerated storage for temperature-sensitive medicines, injections, and vaccines where applicable and confirmed."
       }
     ],
     relatedCategorySlugs: ["vaccination", "inpatient-care", "fertility-ivf"]
@@ -642,94 +639,234 @@ export const SERVICE_CATEGORIES: ServiceCategoryData[] = [
     number: 14,
     title: "Vaccination & Immunisation Services",
     departmentGroup: "facilities",
-    tagline: "Protective Immunisation Schedules for Mothers & Children",
-    shortDesc: "Essential childhood immunization, antenatal maternal vaccines, and recommended routine adult vaccination protocols.",
+    tagline: "Protective Immunisation for Newborns, Mothers & Eligible Adults",
+    shortDesc: "Newborn and paediatric vaccination, antenatal vaccination, cancer-preventive vaccination for eligible men and women, and other recommended vaccinations.",
     fullOverview: [
-      "Immunisation is one of the most effective preventive health measures for shielding children and mothers from infectious illnesses. Ezhil Hospital provides structured vaccination schedules in accordance with established national pediatric and maternal health recommendations.",
-      "From birth vaccines for newborns to antenatal tetanus and pertussis protection for pregnant women, our medical officers ensure each dose is safely stored and accurately documented."
+      "Immunisation is a cornerstone of preventive healthcare across every stage of life. Ezhil Hospital & Fertility Centre provides vaccination and immunisation services for newborns, children, expectant mothers, and eligible adults in accordance with clinical guidance.",
+      "In addition to newborn, paediatric, antenatal, and routine recommended vaccinations, the hospital offers cancer-preventive vaccination for eligible men and women. Specific vaccine types, age eligibility criteria, dosage schedules, and availability are confirmed directly with the hospital at consultation."
     ],
     image: "/images/vaccination-care.jpg",
     iconName: "Syringe",
-    badge: "Immunisation Protocol",
+    badge: "Immunisation & Prevention",
     services: [
-      { name: "Newborn & Paediatric Vaccination" },
-      { name: "Antenatal (ANC) Vaccination" },
-      { name: "Other Recommended Routine Vaccinations" },
-      { name: "Cancer-Preventive Vaccination", note: "Includes vaccines indicated for the prevention of certain cancers in eligible men and women. Specific vaccine brands, age eligibility, and schedule are confirmed at consultation — please contact the hospital for details.", isSubjectToConfirmation: true }
+      { name: "Cancer-Preventive Vaccination", note: "Confirmed offering for eligible men and women. Specific vaccine names, age eligibility, and dosing schedules are confirmed with our medical team before administration.", isSubjectToConfirmation: true },
+      { name: "Newborn & Paediatric Vaccination", note: "Scheduled newborn and childhood immunisations coordinated with our Paediatrics wing; specific schedules confirmed with the hospital." },
+      { name: "Antenatal Vaccination", note: "Recommended maternal vaccinations during pregnancy as advised by the obstetrician." },
+      { name: "Other Recommended Vaccinations", note: "Additional recommended vaccinations provided based on clinical evaluation and current availability.", isSubjectToConfirmation: true }
     ],
+    verificationNote: "Specific vaccine names, age eligibility, number of doses, and current availability are confirmed directly with the hospital prior to vaccination.",
     clinicalHighlights: [
-      {
-        title: "Newborn Immunisation at Birth",
-        desc: "Timely administration of BCG, Hepatitis B birth dose, and Oral Polio Vaccine (OPV) prior to hospital discharge."
-      },
-      {
-        title: "Antenatal Protective Vaccines",
-        desc: "Recommended Td/Tdap vaccinations during pregnancy to protect both mother and infant against neonatal tetanus and pertussis."
-      },
       {
         title: "Cancer-Preventive Vaccination",
-        desc: "The hospital offers cancer-preventive vaccinations for eligible men and women. The specific vaccine type, recommended age range, number of doses, and schedule are confirmed at the time of consultation. Please contact the hospital directly for current availability."
+        desc: "Offered for eligible men and women to support preventive oncology protection. Eligibility criteria, recommended schedule, and availability are confirmed at clinical consultation."
       },
       {
-        title: "Vaccine Storage & Cold Chain",
-        desc: "Stored in dedicated in-house cold chain refrigerators under strict temperature tracking for maximum safety and efficacy."
+        title: "Newborn & Paediatric Immunisation",
+        desc: "Guided childhood immunisation support following birth and during paediatric follow-ups in coordination with our medical team."
+      },
+      {
+        title: "Antenatal & Recommended Care",
+        desc: "Maternal antenatal vaccination guidance and other clinically recommended immunisations with safe storage and documentation."
       }
     ],
-    relatedCategorySlugs: ["paediatrics-neonatal", "obstetrics-maternity", "pharmacy"]
+    relatedCategorySlugs: ["paediatrics-neonatal", "obstetrics-maternity", "oncology"]
   },
   {
-    slug: "other-specialities",
+    slug: "diagnostics",
     number: 15,
-    title: "Other Specialities & Diagnostic Services",
+    title: "Diagnostics Services",
     departmentGroup: "diagnostics",
-    tagline: "Multispeciality Consultations & Allied Healthcare Opinions",
-    shortDesc: "Specialist consultations across Ear, Nose & Throat (ENT), Diabetology, oncology supportive reviews, diagnostic laboratory, and male sexual health.",
+    tagline: "Integrated X-ray, ECG, Laboratory Investigations & Scan Coordination",
+    shortDesc: "Comprehensive diagnostic services including X-ray radiography, 12-lead ECG, in-house laboratory investigations, and ultrasound imaging coordination via Lakshmi Scans.",
     fullOverview: [
-      "To meet the wider healthcare needs of families in Dharmapuri, Ezhil Hospital coordinates access to visiting specialist consultants in allied medical and surgical domains. This multidisciplinary approach ensures patients receive well-rounded clinical care under one roof.",
-      "Our multispeciality care includes ENT reviews, diabetology (diabetes management and consultation), cancer supportive care and general oncology consultations, diagnostic pathology, and confidential male andrology/sexual wellness evaluations."
+      "Prompt, accurate diagnostic testing enables timely medical decisions across fertility care, maternity, cardiology, and surgery. Ezhil Hospital & Fertility Centre offers dedicated Diagnostics Services separate from our Pharmacy wing so patients can easily locate all testing facilities.",
+      "Our diagnostic offerings include plain X-ray radiography, 12-lead ECG evaluations, comprehensive in-house laboratory investigations, and high-resolution ultrasound imaging through Lakshmi Scans."
     ],
-    image: "/images/diabetology-consult.jpg",
-    customVisualTitle: "Multidisciplinary Allied Consultations",
-    customVisualFeatures: [
-      "Ear, Nose & Throat (ENT) Clinical Evaluations",
-      "Diabetology Consultations & Diabetes Management",
-      "General Oncology Supportive Care Consultations",
-      "Integrated Laboratory & Diagnostic Coordination"
-    ],
-    iconName: "Stethoscope",
-    badge: "Multispeciality Care",
+    image: "/images/diagnostics-centre.jpg",
+    iconName: "Microscope",
+    badge: "Diagnostic Wing",
     services: [
-      { name: "ENT (Ear, Nose & Throat) Consultations" },
-      { name: "Oncology Consultation & Supportive Care" },
-      { name: "Diabetology", note: "Diabetes-related consultation, blood glucose management, and lifestyle guidance — visiting specialist availability confirmed with hospital reception", isSubjectToConfirmation: true },
-      { name: "Diagnostic Laboratory" }
+      { name: "X-ray (Diagnostic Radiography)", note: "Plain radiography for relevant chest, orthopaedic, abdominal, and pre-operative clinical indications" },
+      { name: "ECG (Electrocardiogram)", note: "12-lead ECG available for outpatient cardiac assessment and pre-operative fitness screening" },
+      { name: "Laboratory Investigations", note: "Biochemistry, microbiology, pathology, anaemia, immunology, hormone profiles, and prenatal marker tests" },
+      { name: "Ultrasound Imaging (Lakshmi Scans)", note: "Pelvic, abdominal, obstetric, follicular study, NT, and anomaly ultrasound scans" },
+      { name: "Infertility Profile & Semen Analysis", note: "Diagnostic fertility investigations for male and female partners" },
+      { name: "24-Hour ECG & Echo Scan", note: "Extended monitoring and echo scan availability confirmed upon scheduling with reception", isSubjectToConfirmation: true }
     ],
+    verificationNote: "Specific diagnostic test timings, fasting instructions, and scheduled scan modalities are confirmed with the diagnostics reception desk.",
     clinicalHighlights: [
       {
-        title: "Ear, Nose & Throat (ENT) Care",
-        desc: "Clinical evaluations for recurrent sinusitis, tonsillitis, ear infections, hearing difficulties, and allergic rhinitis."
+        title: "X-ray & ECG Investigations",
+        desc: "On-site diagnostic X-ray radiography and 12-lead electrocardiogram (ECG) evaluations supporting routine and pre-operative care."
       },
       {
-        title: "Oncology Supportive Care",
-        desc: "Specialist consultation, guidance, and symptomatic supportive care for patients undergoing oncology medical evaluations."
+        title: "In-House Laboratory Testing",
+        desc: "Biochemistry, pathology, microbiology, reproductive hormone panels, and antenatal screening under standardized quality control."
       },
       {
-        title: "Diabetology",
-        desc: "Consultation and management support for patients with Type 1 or Type 2 diabetes, pre-diabetic conditions, and gestational diabetes. Includes blood glucose review, medication counselling, and lifestyle modification guidance. Availability of visiting diabetology specialists is confirmed with hospital reception."
-      },
-      {
-        title: "Allied Diagnostic Support",
-        desc: "Coordinated access with in-house laboratory testing and ultrasound imaging for fast-track clinical decisions."
+        title: "Lakshmi Scans Ultrasound Support",
+        desc: "Seamless coordination with Lakshmi Scans for obstetric, gynaecological, abdominal, and fertility follicular ultrasound imaging."
       }
     ],
     clinicalDetailGuides: [
       {
-        title: "Male Sexual Health & Sexual Medicine",
-        path: "/sexual-medicine",
-        desc: "Confidential and dignified clinical evaluation for erectile dysfunction, hormonal imbalance, and male sexual wellness."
+        title: "Fertility Evaluation & Diagnostic Tests",
+        path: "/fertility-evaluation",
+        desc: "Learn how laboratory hormone panels, semen analysis, and Lakshmi Scans ultrasound combine in fertility workups."
       }
     ],
-    relatedCategorySlugs: ["laboratory", "ultrasound", "opd-reception"]
+    relatedCategorySlugs: ["laboratory", "ultrasound", "cardiology"]
+  },
+  {
+    slug: "ent",
+    number: 16,
+    title: "ENT Services",
+    departmentGroup: "specialities",
+    tagline: "Ear, Nose & Throat (ENT) Consultations & Clinical Care",
+    shortDesc: "Dedicated Ear, Nose and Throat consultations for patients seeking clinical evaluation and medical guidance in Harur, Dharmapuri.",
+    fullOverview: [
+      "Ezhil Hospital & Fertility Centre provides dedicated Ear, Nose and Throat (ENT) consultations as a standalone speciality wing so patients can easily access ENT care without navigating combined multi-speciality listings.",
+      "Patients experiencing ear, nose, throat, sinus, or voice-related concerns can consult our clinical desk to schedule an ENT evaluation and receive appropriate medical guidance."
+    ],
+    image: "/images/ent-consult.jpg",
+    iconName: "Stethoscope",
+    badge: "Ear, Nose & Throat",
+    services: [
+      { name: "Ear, Nose & Throat (ENT) Consultations", note: "Outpatient ENT clinical consultation and symptom assessment" },
+      { name: "Visiting ENT Specialist Schedule", note: "Consultation days, timings, and specific ENT procedural availability confirmed with hospital reception", isSubjectToConfirmation: true }
+    ],
+    verificationNote: "Only confirmed outpatient ENT consultation services are listed. Please contact hospital reception to confirm visiting ENT specialist timings and specific procedure availability.",
+    clinicalHighlights: [
+      {
+        title: "Dedicated ENT Consultation Desk",
+        desc: "Structured outpatient appointments for ear, nose, and throat complaints with clear referral and follow-up coordination."
+      },
+      {
+        title: "Integrated Diagnostic Support",
+        desc: "Convenient access to in-house laboratory investigations and X-ray imaging when advised during consultation."
+      },
+      {
+        title: "Schedule Confirmation",
+        desc: "Visiting ENT specialist consultation days are confirmed directly by our reception desk on 8056984522 / 9442497622."
+      }
+    ],
+    relatedCategorySlugs: ["opd-reception", "diagnostics", "pharmacy"]
+  },
+  {
+    slug: "oncology",
+    number: 17,
+    title: "Oncology Services",
+    departmentGroup: "specialities",
+    tagline: "Oncology Consultation, Supportive Care & Coordinated Evaluation",
+    shortDesc: "Compassionate oncology consultations, symptomatic supportive care, and coordinated surgical evaluation pathways.",
+    fullOverview: [
+      "Facing a suspected or diagnosed oncological condition requires timely medical clarity, empathy, and coordinated clinical support. Ezhil Hospital & Fertility Centre offers dedicated Oncology Services focused on oncology consultations and supportive care.",
+      "Our team coordinates oncology consultation reviews, symptomatic supportive care, and confirmed surgical evaluation pathways (including thyroidectomy and breast, cervical, or uterine surgical care), while guiding families clearly on specialist schedules."
+    ],
+    image: "/images/oncology-care.jpg",
+    iconName: "HeartHandshake",
+    badge: "Oncology & Supportive Care",
+    services: [
+      { name: "Oncology Consultation", note: "Specialist oncology clinical consultation and treatment pathway guidance; schedule confirmed with reception", isSubjectToConfirmation: true },
+      { name: "Supportive Care", note: "Symptomatic supportive care, recovery monitoring, and compassionate patient/family guidance" },
+      { name: "Surgical Evaluation (Breast, Cervical, Uterine & Thyroid)", note: "Coordinated surgical assessment with our General & Laparoscopic Surgical wing" }
+    ],
+    verificationNote: "Oncology specialist consultation schedules and specific treatment modalities are confirmed directly with hospital reception.",
+    clinicalHighlights: [
+      {
+        title: "Oncology Consultation",
+        desc: "Dedicated consultation support for clinical review, diagnostic report evaluation, and structured care planning."
+      },
+      {
+        title: "Compassionate Supportive Care",
+        desc: "Attentive symptom relief, post-operative monitoring, and supportive medical supervision tailored to patient comfort."
+      },
+      {
+        title: "Preventive & Surgical Coordination",
+        desc: "Linked with our Vaccination wing (cancer-preventive vaccination for eligible men and women) and surgical services."
+      }
+    ],
+    relatedCategorySlugs: ["general-laparoscopic-surgery", "vaccination", "diagnostics"]
+  },
+  {
+    slug: "diabetology",
+    number: 18,
+    title: "Diabetology Services",
+    departmentGroup: "specialities",
+    tagline: "Diabetes-Related Consultation, Monitoring & Lifestyle Care",
+    shortDesc: "Dedicated diabetes-related consultation, blood glucose review, and ongoing care support coordinated with our medical and laboratory teams.",
+    fullOverview: [
+      "Effective blood sugar management plays a vital role in long-term metabolic health, safe pregnancies, fertility wellness, and surgical recovery. Ezhil Hospital & Fertility Centre provides dedicated Diabetology Services for patients seeking diabetes-related consultation and care.",
+      "Supported by our in-house diagnostic laboratory and obstetrics/medical teams, we assist patients with blood glucose monitoring, gestational diabetes follow-up, and lifestyle guidance. Availability of any visiting diabetology specialist is confirmed directly with hospital reception."
+    ],
+    image: "/images/diabetology-consult.jpg",
+    iconName: "HeartPulse",
+    badge: "Diabetes Consultation & Care",
+    services: [
+      { name: "Diabetes-Related Consultation & Care", note: "Clinical consultation, medication review, and lifestyle counselling for blood sugar management" },
+      { name: "Blood Glucose & Laboratory Monitoring", note: "Supported by in-house biochemistry and glucose investigations" },
+      { name: "Gestational Diabetes Support", note: "Coordinated blood glucose tracking during pregnancy with Obstetrics & Maternity Care" },
+      { name: "Specialist Consultation Availability", note: "Please confirm visiting specialist schedules with hospital reception prior to your visit", isSubjectToConfirmation: true }
+    ],
+    verificationNote: "Diabetes-related consultation and care are available through our medical team; we do not claim a dedicated full-time diabetologist on staff unless confirmed with hospital reception.",
+    clinicalHighlights: [
+      {
+        title: "Diabetes Consultation & Guidance",
+        desc: "Structured blood sugar review, practical dietary and lifestyle guidance, and medication follow-up."
+      },
+      {
+        title: "In-House Laboratory Coordination",
+        desc: "Convenient access to blood glucose and biochemistry tests within the hospital for timely clinical adjustments."
+      },
+      {
+        title: "Pre-Operative & Antenatal Support",
+        desc: "Coordinated glycaemic monitoring for expectant mothers and patients preparing for surgery."
+      }
+    ],
+    relatedCategorySlugs: ["laboratory", "obstetrics-maternity", "cardiology"]
+  },
+  {
+    slug: "home-care",
+    number: 19,
+    title: "Home Care Services",
+    departmentGroup: "facilities",
+    tagline: "Hospital-Guided Home Care Coordination (Details Pending Confirmation)",
+    shortDesc: "Dedicated Home Care Services enquiry and coordination page at Ezhil Hospital & Fertility Centre. Specific home-care service offerings are pending final client confirmation.",
+    fullOverview: [
+      "Ezhil Hospital & Fertility Centre is establishing Home Care Services to help patients and families in and around Dharmapuri enquire about hospital-guided support beyond clinic visits.",
+      "To ensure complete accuracy and transparency, the exact list of home-care services, clinical eligibility criteria, service hours, and coverage areas is currently pending final confirmation from the hospital. Please contact our reception desk directly to confirm what support is available for your needs."
+    ],
+    image: "/images/home-care.jpg",
+    iconName: "Home",
+    badge: "Pending Client Confirmation",
+    services: [
+      {
+        name: "Home Care Service List (Pending Client Confirmation)",
+        note: "Specific home-care services offered by the hospital are awaiting final client confirmation and will be published here once confirmed.",
+        isSubjectToConfirmation: true
+      },
+      {
+        name: "Home Care Enquiry & Eligibility Coordination",
+        note: "Patients and families may contact hospital reception via our Contact Us page, phone, or WhatsApp to check current availability.",
+        isSubjectToConfirmation: true
+      }
+    ],
+    verificationNote: "Pending Client Confirmation: Detailed home-care service offerings, clinical scope, coverage areas, and timings have not yet been finalised by the client. Please contact Ezhil Hospital directly before making arrangements.",
+    clinicalHighlights: [
+      {
+        title: "Hospital-Guided Enquiries",
+        desc: "All home care requests are reviewed through Ezhil Hospital's reception and clinical coordination team."
+      },
+      {
+        title: "Accurate, Verified Scope",
+        desc: "Specific home-care services will be listed only after formal confirmation from hospital management."
+      },
+      {
+        title: "Direct Contact Support",
+        desc: "Use the Contact Us page, call 8056984522 / 9442497622, or message us on WhatsApp to enquire about Home Care Services."
+      }
+    ],
+    relatedCategorySlugs: ["opd-reception", "inpatient-care", "pharmacy"]
   }
 ];
 

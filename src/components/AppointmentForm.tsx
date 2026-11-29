@@ -24,11 +24,17 @@ export const AppointmentForm: React.FC<FormProps> = ({ compact = false, classNam
     'Fertility Consultation & Evaluation',
     'IUI & Ovulation Induction',
     'IVF & ICSI Treatments',
-    'Female Diagnostic Tests (HSG / Ultrasound / Hormones)',
+    'Diagnostics (X-ray / ECG / Laboratory)',
+    'Ultrasound & Scans (Lakshmi Scans)',
     'Endometriosis Care',
     'Cosmetic Gynaecology',
     'Male Sexual Health & Medicine',
-    '24/7 Maternity & Surgical Care'
+    '24/7 Maternity & Surgical Care',
+    'ENT Consultation',
+    'Oncology Consultation & Supportive Care',
+    'Diabetology Consultation',
+    'Vaccination & Immunisation',
+    'Home Care Services Enquiry'
   ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {

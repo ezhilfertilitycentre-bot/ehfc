@@ -3,7 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { MetaTags } from '../components/MetaTags';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HOSPITAL_INFO } from '../data/hospitalData';
-import { getCategoryBySlug } from '../data/servicesData';
+import { getCategoryBySlug, SERVICE_CATEGORIES } from '../data/servicesData';
 import {
   Sparkles,
   ShieldCheck,
@@ -20,7 +20,7 @@ import {
   Bed,
   Building2,
   Users,
-  CheckCircle2,
+  Home,
   Phone,
   Clock,
   Check,
@@ -59,6 +59,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
       case "Pill": return <Pill className={className} />;
       case "Syringe": return <Syringe className={className} />;
       case "Stethoscope": return <Stethoscope className={className} />;
+      case "Home": return <Home className={className} />;
       default: return <Activity className={className} />;
     }
   };
@@ -130,7 +131,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   className="inline-flex items-center gap-2 bg-[#B51B83] hover:bg-[#9B146E] text-white px-6 py-3 rounded-xl font-extrabold text-sm shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Book Department Appointment</span>
+                  <span>{category.slug === 'home-care' ? 'Contact Us for Home Care Enquiry' : 'Book Department Appointment'}</span>
                 </Link>
 
                 <a
@@ -200,7 +201,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
 
                   {/* Bottom Strip */}
                   <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-pink-200 font-medium">
-                    <span>Clinical Wing 0{category.number}</span>
+                    <span>Clinical Wing {category.number < 10 ? `0${category.number}` : category.number}</span>
                     <span>Dharmapuri Facility</span>
                   </div>
                 </div>
@@ -222,7 +223,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B51B83] hover:text-[#1538B8] transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Back to All 15 Services &amp; Specialities Directory</span>
+              <span>Back to All {SERVICE_CATEGORIES.length} Services &amp; Specialities Directory</span>
             </Link>
           </div>
 
@@ -300,7 +301,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
           <div className="space-y-6">
             <div>
               <span className="text-xs font-extrabold text-[#B51B83] uppercase tracking-wider bg-pink-100 px-3 py-1 rounded-full">
-                Authoritative Client Inventory
+                {category.slug === 'home-care' ? 'Home Care Scope & Status' : 'Department Offerings'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1538B8] mt-2">
                 Included Services &amp; Medical Procedures
@@ -388,7 +389,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   >
                     <div>
                       <span className="text-[10px] font-bold text-[#B51B83] uppercase tracking-wider block">
-                        Wing 0{rel.number}
+                        Wing {rel.number < 10 ? `0${rel.number}` : rel.number}
                       </span>
                       <span className="text-sm font-bold text-slate-800 group-hover:text-[#1538B8] transition-colors">
                         {rel.title}
@@ -421,7 +422,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                 to="/contact"
                 className="w-full sm:w-auto bg-[#B51B83] hover:bg-[#9B146E] text-white px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5"
               >
-                Book Consultation
+                {category.slug === 'home-care' ? 'Contact Us — Enquire Now' : 'Book Consultation'}
               </Link>
 
               <a

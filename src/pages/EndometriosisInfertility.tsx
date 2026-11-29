@@ -94,7 +94,7 @@ export const EndometriosisInfertility: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4 text-[#B51B83] flex-shrink-0 mt-0.5" />
                   <div className="text-xs text-slate-700">
                     <strong className="block text-slate-900 font-bold">Gynaecological Ultrasound</strong>
-                    Imaging via Senthil Scans to check for endometriomas (chocolate cysts).
+                    Imaging via Lakshmi Scans to check for endometriomas (chocolate cysts).
                   </div>
                 </div>
 

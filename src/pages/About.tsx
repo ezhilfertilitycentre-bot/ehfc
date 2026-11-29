@@ -44,8 +44,12 @@ export const About: React.FC = () => {
                 <div className="text-xl font-bold text-[#B51B83]">
                   Serving Dharmapuri with Trust &amp; Medical Excellence Since 1998
                 </div>
+                <div className="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-[#1538B8]">
+                  <span className="text-[#B51B83] uppercase tracking-wider">Founder:</span>
+                  <span className="text-base font-extrabold text-[#1538B8]">Dr. Senthil Vadivu</span>
+                </div>
                 <p className="text-slate-600 text-base leading-relaxed">
-                  Since our inception on 4th June 1998, an enduring dedication to accessible, compassionate, and patient-centred healthcare has guided the journey of Ezhil Hospital &amp; Fertility Centre. From our earliest days as a community clinic to our growth into a modern multispeciality surgical hospital and comprehensive fertility centre, our institution remains steadfast in its commitment to clinical quality, advanced technology, and patient well-being.
+                  Founded by <strong className="text-slate-900 font-bold">Dr. Senthil Vadivu</strong> on 4th June 1998, an enduring dedication to accessible, compassionate, and patient-centred healthcare has guided the journey of Ezhil Hospital &amp; Fertility Centre. From our earliest days as a community clinic to our growth into a modern multispeciality surgical hospital and comprehensive fertility centre, our institution remains steadfast in its commitment to clinical quality, advanced technology, and patient well-being.
                 </p>
                 <div className="p-4 bg-pink-50 rounded-2xl border-l-4 border-[#B51B83] text-sm text-[#30323A] font-semibold italic">
                   "Our Promise: Your Trust. Our Teamwork. Better Healthcare."
@@ -116,7 +120,7 @@ export const About: React.FC = () => {
                   <span>24-Hour Maternity</span>
                 </h3>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  24-hour maternity services, sterilisation procedures, normal & caesarean delivery care with newborn support.
+                  24-hour maternity services, sterilisation procedures, normal &amp; caesarean delivery care with newborn support.
                 </p>
               </div>
 
@@ -153,7 +157,7 @@ export const About: React.FC = () => {
               <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200">
                 <h3 className="font-bold text-[#1538B8] text-lg mb-2 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-[#B51B83]" />
-                  <span>Infertility & Seed Bank</span>
+                  <span>Infertility &amp; Seed Bank</span>
                 </h3>
                 <p className="text-slate-600 text-xs leading-relaxed">
                   Supported by a dedicated seed bank offering Ovulation Induction, IUI, IVF, ICSI, PGD, and ERA analysis.
@@ -163,10 +167,30 @@ export const About: React.FC = () => {
               <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200">
                 <h3 className="font-bold text-[#1538B8] text-lg mb-2 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-[#B51B83]" />
-                  <span>Diagnostics & Pharmacy</span>
+                  <span>Diagnostics &amp; Lakshmi Scans</span>
                 </h3>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Senthil Scans ultrasound imaging, in-house laboratory, 24/7 pharmacy, and ECG diagnostic services.
+                  Lakshmi Scans ultrasound imaging, X-ray radiography, in-house laboratory investigations, and ECG diagnostic services.
+                </p>
+              </div>
+
+              <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                <h3 className="font-bold text-[#1538B8] text-lg mb-2 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#B51B83]" />
+                  <span>In-House Pharmacy</span>
+                </h3>
+                <p className="text-slate-600 text-xs leading-relaxed">
+                  Licensed hospital pharmacy and medical store providing quality-assured medicines and cold-storage support where applicable.
+                </p>
+              </div>
+
+              <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                <h3 className="font-bold text-[#1538B8] text-lg mb-2 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#B51B83]" />
+                  <span>Vaccination &amp; Immunisation</span>
+                </h3>
+                <p className="text-slate-600 text-xs leading-relaxed">
+                  Newborn, paediatric, antenatal, recommended routine vaccinations, and cancer-preventive vaccination for eligible men and women.
                 </p>
               </div>
             </div>

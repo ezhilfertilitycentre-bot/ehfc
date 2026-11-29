@@ -42,7 +42,7 @@ export const FertilityEvaluation: React.FC = () => {
               </div>
               <div className="md:col-span-7 p-6 sm:p-8 space-y-3">
                 <span className="text-xs font-bold text-[#B51B83] uppercase tracking-wider bg-pink-50 px-3 py-1 rounded-full">
-                  Advanced Diagnostics & Senthil Scans
+                  Advanced Diagnostics & Lakshmi Scans
                 </span>
                 <h2 className="text-2xl font-extrabold text-[#1538B8]">
                   Precision Fertility Testing & Imaging
@@ -149,7 +149,7 @@ export const FertilityEvaluation: React.FC = () => {
                   <li className="flex items-start gap-3 bg-pink-50/60 p-3.5 rounded-xl border border-pink-100">
                     <CheckCircle2 className="w-4 h-4 text-[#B51B83] flex-shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-slate-900 text-sm font-bold block">Ultrasound Scan (Senthil Scans)</strong>
+                      <strong className="text-slate-900 text-sm font-bold block">Ultrasound Scan (Lakshmi Scans)</strong>
                       <span className="text-xs text-slate-600">Pelvic ultrasound to evaluate ovarian reserve, antral follicle count, and uterine lining.</span>
                     </div>
                   </li>

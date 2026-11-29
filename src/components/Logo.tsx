@@ -28,12 +28,18 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
   return (
     <Link
       to="/"
-      className={`inline-flex items-center gap-3 sm:gap-4 group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl p-1 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
+      className={`inline-flex items-center gap-2.5 sm:gap-4 group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl py-1 px-1 min-w-0 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
       aria-label="Ezhil Hospital & Fertility Centre — Home"
     >
-      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         {/* ── Official Hospital Logo Badge ── */}
-        <div className={`relative flex-shrink-0 ${isFooter ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-12 h-12 sm:w-14 sm:h-14'} rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300 bg-[#B51B83] p-[3px] ring-2 ring-[#B51B83]/30`}>
+        <div
+          className={`relative flex-shrink-0 ${
+            isFooter
+              ? 'w-14 h-14 sm:w-16 sm:h-16'
+              : 'w-12 h-12 sm:w-14 sm:h-14 xl:w-16 xl:h-16'
+          } rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300 bg-[#B51B83] p-[3px] ring-2 ring-[#B51B83]/35`}
+        >
           {!allFailed ? (
             <img
               key={srcIndex}
@@ -55,39 +61,44 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
           )}
         </div>
 
-        {/* ── Premium Hospital Name & Doctor Branding ── */}
+        {/* ── Prominent Hospital Name Branding ── */}
         {showText && (
           <div className="flex flex-col justify-center min-w-0">
-
-            {/* Hospital Name — full, bold, shimmer gradient */}
             <div
-              className="text-shimmer font-black leading-tight tracking-tight select-none"
+              className={`text-shimmer font-black leading-tight tracking-tight select-none uppercase py-0.5 ${
+                isFooter
+                  ? 'text-[16px] sm:text-[19px] md:text-[21px]'
+                  : 'text-[15px] sm:text-[19px] md:text-[22px] lg:text-[20px] xl:text-[24px] 2xl:text-[26px] xl:whitespace-nowrap'
+              }`}
               style={{
-                fontSize: isFooter ? 'clamp(15px, 2.4vw, 20px)' : 'clamp(13px, 2.2vw, 19px)',
-                background: 'linear-gradient(90deg, #1538B8 0%, #2B52D0 18%, #B51B83 38%, #E040A8 55%, #B51B83 72%, #1538B8 90%, #2B52D0 100%)',
+                background:
+                  'linear-gradient(90deg, #1538B8 0%, #3A25A8 16%, #B51B83 36%, #E54AB4 52%, #B51B83 68%, #3A25A8 84%, #1538B8 100%)',
                 backgroundSize: '200% auto',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
-                filter: 'drop-shadow(0 0 8px rgba(181,27,131,0.18))',
+                filter: 'drop-shadow(0 1px 12px rgba(181,27,131,0.25))',
               }}
               aria-label="EZHIL HOSPITAL & FERTILITY CENTRE"
             >
               EZHIL HOSPITAL &amp; FERTILITY CENTRE
             </div>
+            <div className="text-[11px] sm:text-xs font-black text-[#1538B8] tracking-wider uppercase">
+              Dr. Senthil Vadivu
+            </div>
           </div>
         )}
       </div>
 
-      {/* ── Baby-Heart Symbol — beside branding ── */}
+      {/* ── Baby-Heart Symbol — neatly aligned beside hospital name ── */}
       {showText && (
-        <div className={`flex items-center gap-2 flex-shrink-0 ${isFooter ? 'flex' : 'hidden md:flex'}`}>
+        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
           {/* Subtle vertical divider */}
           <div
             className="self-stretch w-px flex-shrink-0"
             style={{
               background: 'linear-gradient(to bottom, transparent, #B51B83 25%, #1538B8 75%, transparent)',
-              opacity: 0.25,
+              opacity: 0.3,
               margin: '0 2px',
             }}
           />
@@ -97,7 +108,10 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             className="flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
             title="Ezhil Hospital — caring for new life"
           >
-            <BabyHeartSymbol size={isFooter ? 54 : 48} />
+            <BabyHeartSymbol
+              size={isFooter ? 54 : 50}
+              className={isFooter ? 'w-12 h-12 sm:w-14 sm:h-14' : 'w-10 h-10 sm:w-12 sm:h-12 xl:w-13 xl:h-13'}
+            />
           </div>
         </div>
       )}
