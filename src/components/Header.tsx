@@ -76,8 +76,8 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className={`px-3 sm:px-6 lg:px-8 transition-all duration-200 ${isScrolled ? 'py-2 shadow-md' : 'py-3 sm:py-4'}`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 xl:gap-5">
+      <div className={`px-3 sm:px-6 lg:px-8 transition-all duration-200 ${isScrolled ? 'py-2.5 shadow-md' : 'py-3.5 sm:py-5'}`}>
+        <div className="max-w-[1480px] mx-auto flex items-center justify-between gap-2 lg:gap-4 xl:gap-5">
           {/* Logo */}
           <Logo />
 

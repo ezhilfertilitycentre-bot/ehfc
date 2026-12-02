@@ -15,7 +15,7 @@ export const Home: React.FC = () => {
       />
 
       {/* Full-Width Hero Background Section */}
-      <section className="relative overflow-hidden py-16 sm:py-24 lg:py-28 min-h-[560px] lg:min-h-[620px] flex items-center border-b border-pink-100">
+      <section className="relative overflow-hidden py-4 sm:py-6 lg:py-7 min-h-[calc(100svh-215px)] 2xl:min-h-[calc(100svh-195px)] lg:max-h-[680px] flex items-center border-b border-pink-100">
         {/* Full-width Background Image with Responsive Crop */}
         <div className="absolute inset-0 z-0">
           <img
@@ -30,51 +30,51 @@ export const Home: React.FC = () => {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-2xl lg:max-w-3xl space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-pink-100/90 backdrop-blur-sm border border-pink-200 text-[#B51B83] px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-sm">
-              <Sparkles className="w-4 h-4 text-[#B51B83]" />
+          <div className="max-w-2xl lg:max-w-3xl space-y-2.5 sm:space-y-3 lg:space-y-3.5 text-center lg:text-left">
+            <div className="inline-flex items-center gap-1.5 bg-pink-100/90 backdrop-blur-sm border border-pink-200 text-[#B51B83] px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#B51B83]" />
               <span>Trusted Healthcare Destination in Dharmapuri</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#1538B8] tracking-tight leading-tight drop-shadow-xs">
+            <h1 className="text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-black text-[#1538B8] tracking-tight leading-[1.08] drop-shadow-xs">
               Compassionate Care.<br />
               <span className="text-[#B51B83]">Personalised Treatment.</span>
             </h1>
 
-            <p className="text-slate-800 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
+            <p className="text-slate-800 text-[13px] sm:text-base lg:text-[17px] leading-snug sm:leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
               Welcome to <strong className="text-slate-900 font-extrabold">Ezhil Hospital &amp; Fertility Centre</strong>. We provide patient-focused healthcare, fertility services and personalised medical guidance to support individuals and families.
             </p>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div className="pt-0.5 grid grid-cols-2 sm:flex sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto bg-[#B51B83] hover:bg-[#9B146E] text-white px-8 py-4 rounded-xl font-black text-base shadow-xl hover:shadow-2xl transition-all duration-200 text-center transform hover:-translate-y-0.5"
+                className="w-full sm:w-auto bg-[#B51B83] hover:bg-[#9B146E] text-white px-3 sm:px-7 py-2.5 sm:py-3 rounded-xl font-black text-xs sm:text-base shadow-xl hover:shadow-2xl transition-all duration-200 text-center transform hover:-translate-y-0.5 whitespace-nowrap"
               >
-                Book an Appointment
+                Book Appointment
               </Link>
 
               <a
                 href={`tel:${HOSPITAL_INFO.actionPhone}`}
-                className="w-full sm:w-auto bg-white/95 backdrop-blur-sm border-2 border-[#1538B8] text-[#1538B8] hover:bg-blue-50 px-7 py-3.5 rounded-xl font-extrabold text-base transition-colors flex items-center justify-center gap-2 shadow-md"
+                className="w-full sm:w-auto bg-white/95 backdrop-blur-sm border-2 border-[#1538B8] text-[#1538B8] hover:bg-blue-50 px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl font-extrabold text-xs sm:text-base transition-colors flex items-center justify-center gap-1.5 sm:gap-2 shadow-md whitespace-nowrap"
               >
-                <Phone className="w-5 h-5" />
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span>Call {HOSPITAL_INFO.actionPhone}</span>
               </a>
             </div>
 
             {/* Trust Badges */}
-            <div className="pt-6 border-t border-slate-300/70 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
-              <div className="text-center lg:text-left bg-white/80 sm:bg-transparent backdrop-blur-xs p-2 sm:p-0 rounded-xl">
-                <div className="text-2xl sm:text-3xl font-black text-[#1538B8]">1998</div>
-                <div className="text-xs font-semibold text-slate-700">Established Journey</div>
+            <div className="pt-2.5 sm:pt-3 border-t border-slate-300/70 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+              <div className="text-center lg:text-left bg-white/80 sm:bg-transparent backdrop-blur-xs p-1.5 sm:p-0 rounded-xl">
+                <div className="text-lg sm:text-2xl lg:text-[26px] font-black text-[#1538B8] leading-tight">1998</div>
+                <div className="text-[10px] sm:text-xs font-semibold text-slate-700">Established Journey</div>
               </div>
-              <div className="text-center lg:text-left border-x border-slate-300/80 px-2 bg-white/80 sm:bg-transparent backdrop-blur-xs p-2 sm:p-0 rounded-xl">
-                <div className="text-2xl sm:text-3xl font-black text-[#B51B83]">5,000+</div>
-                <div className="text-xs font-semibold text-slate-700">Infertility Cases</div>
+              <div className="text-center lg:text-left border-x border-slate-300/80 px-1.5 sm:px-2 bg-white/80 sm:bg-transparent backdrop-blur-xs p-1.5 sm:p-0 rounded-xl">
+                <div className="text-lg sm:text-2xl lg:text-[26px] font-black text-[#B51B83] leading-tight">5,000+</div>
+                <div className="text-[10px] sm:text-xs font-semibold text-slate-700">Infertility Cases</div>
               </div>
-              <div className="text-center lg:text-left bg-white/80 sm:bg-transparent backdrop-blur-xs p-2 sm:p-0 rounded-xl">
-                <div className="text-2xl sm:text-3xl font-black text-[#1538B8]">24/7</div>
-                <div className="text-xs font-semibold text-slate-700">Maternity Care</div>
+              <div className="text-center lg:text-left bg-white/80 sm:bg-transparent backdrop-blur-xs p-1.5 sm:p-0 rounded-xl">
+                <div className="text-lg sm:text-2xl lg:text-[26px] font-black text-[#1538B8] leading-tight">24/7</div>
+                <div className="text-[10px] sm:text-xs font-semibold text-slate-700">Maternity Care</div>
               </div>
             </div>
 

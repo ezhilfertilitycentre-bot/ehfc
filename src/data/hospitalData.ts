@@ -24,7 +24,7 @@ export interface MilestoneItem {
 export const HOSPITAL_INFO = {
   name: "Ezhil Hospital & Fertility Centre",
   shortName: "Ezhil Fertility Centre",
-  founder: "Dr. Senthil Vadivu",
+  founder: "DR.C.SENTHILVADIVU",
   tagline: "Compassionate Care. Personalised Treatment. Hope for Tomorrow.",
   slogan: "Your Health. Our Care. Your Trust.",
   location: "Harur, Dharmapuri (DT), Tamil Nadu",

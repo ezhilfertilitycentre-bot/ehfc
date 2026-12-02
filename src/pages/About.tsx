@@ -46,10 +46,10 @@ export const About: React.FC = () => {
                 </div>
                 <div className="inline-flex items-center gap-2 bg-pink-50 border border-pink-200 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-[#1538B8]">
                   <span className="text-[#B51B83] uppercase tracking-wider">Founder:</span>
-                  <span className="text-base font-extrabold text-[#1538B8]">Dr. Senthil Vadivu</span>
+                  <span className="text-base font-extrabold text-[#1538B8]">DR.C.SENTHILVADIVU</span>
                 </div>
                 <p className="text-slate-600 text-base leading-relaxed">
-                  Founded by <strong className="text-slate-900 font-bold">Dr. Senthil Vadivu</strong> on 4th June 1998, an enduring dedication to accessible, compassionate, and patient-centred healthcare has guided the journey of Ezhil Hospital &amp; Fertility Centre. From our earliest days as a community clinic to our growth into a modern multispeciality surgical hospital and comprehensive fertility centre, our institution remains steadfast in its commitment to clinical quality, advanced technology, and patient well-being.
+                  Founded by <strong className="text-slate-900 font-bold">DR.C.SENTHILVADIVU</strong> on 4th June 1998, an enduring dedication to accessible, compassionate, and patient-centred healthcare has guided the journey of Ezhil Hospital &amp; Fertility Centre. From our earliest days as a community clinic to our growth into a modern multispeciality surgical hospital and comprehensive fertility centre, our institution remains steadfast in its commitment to clinical quality, advanced technology, and patient well-being.
                 </p>
                 <div className="p-4 bg-pink-50 rounded-2xl border-l-4 border-[#B51B83] text-sm text-[#30323A] font-semibold italic">
                   "Our Promise: Your Trust. Our Teamwork. Better Healthcare."

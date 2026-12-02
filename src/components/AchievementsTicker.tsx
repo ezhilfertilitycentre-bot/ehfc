@@ -16,7 +16,7 @@ export const AchievementsTicker: React.FC = () => {
 
   return (
     <div 
-      className="relative z-30 w-full overflow-hidden bg-gradient-to-r from-[#B51B83] via-[#0E2685] to-[#1538B8] text-white border-y border-pink-400/20 py-2 sm:py-2.5 shadow-sm select-none"
+      className="relative z-30 w-full overflow-hidden bg-gradient-to-r from-[#B51B83] via-[#0E2685] to-[#1538B8] text-white border-y border-pink-400/20 py-1.5 sm:py-2 shadow-sm select-none"
       aria-label="Hospital Milestones and Achievements Ticker"
     >
       {/* Decorative gradient fade edges for elegant entry/exit */}
