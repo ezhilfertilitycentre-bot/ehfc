@@ -82,8 +82,17 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             >
               EZHIL HOSPITAL &amp; FERTILITY CENTRE
             </div>
-            <div className="text-[11px] sm:text-xs xl:text-[13px] font-black text-[#1538B8] tracking-wider uppercase mt-0.5">
+            <div
+              className="text-xs sm:text-[13px] xl:text-[14px] font-black text-[#1538B8] tracking-wider uppercase mt-0.5 leading-tight"
+              style={{ fontWeight: 900 }}
+            >
               DR.C.SENTHILVADIVU
+            </div>
+            <div
+              className="text-[11px] sm:text-xs font-extrabold text-[#B51B83] tracking-widest uppercase leading-tight mt-0.5"
+              style={{ fontWeight: 800 }}
+            >
+              Founder
             </div>
           </div>
         )}
