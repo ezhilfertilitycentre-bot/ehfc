@@ -28,6 +28,13 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
   };
 
   const isFooter = variant === 'footer';
+  const isTamil = language === 'ta';
+
+  const hospitalBrandName = isTamil
+    ? 'எழில் மருத்துவமனை மற்றும் கருத்தரிப்பு மையம்'
+    : 'EZHIL HOSPITAL & FERTILITY CENTRE';
+  const doctorBrandName = isTamil ? 'டாக்டர் செந்தில்வடிவு' : 'DR.C.SENTHILVADIVU';
+  const founderDesignation = isTamil ? 'நிறுவனர்' : 'Founder';
 
   return (
     <Link
@@ -47,7 +54,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             <img
               key={srcIndex}
               src={LOGO_SOURCES[srcIndex]}
-              alt="Ezhil Hospital & Fertility Centre Logo"
+              alt={hospitalBrandName}
               className="w-full h-full object-contain rounded-full"
               onError={handleError}
             />
@@ -68,10 +75,17 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
         {showText && (
           <div className="flex flex-col justify-center min-w-0">
             <div
-              className={`text-shimmer font-black leading-[1.12] tracking-tight select-none uppercase py-0.5 ${isFooter
-                  ? 'text-[17px] sm:text-[20px] md:text-[22px]'
-                  : 'text-[16.5px] sm:text-[21px] md:text-[25px] lg:text-[22px] xl:text-[26px] 2xl:text-[29px] 2xl:whitespace-nowrap'
-                }`}
+              className={`text-shimmer font-black select-none py-0.5 ${
+                isTamil
+                  ? isFooter
+                    ? 'text-[15px] sm:text-[18px] md:text-[19px] leading-[1.25]'
+                    : 'text-[14px] sm:text-[18px] md:text-[21px] lg:text-[18px] xl:text-[21px] 2xl:text-[24px] leading-[1.25]'
+                  : `leading-[1.12] tracking-tight uppercase ${
+                      isFooter
+                        ? 'text-[17px] sm:text-[20px] md:text-[22px]'
+                        : 'text-[16.5px] sm:text-[21px] md:text-[25px] lg:text-[22px] xl:text-[26px] 2xl:text-[29px] 2xl:whitespace-nowrap'
+                    }`
+              }`}
               style={{
                 fontWeight: 900,
                 background:
@@ -82,21 +96,29 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
                 backgroundClip: 'text',
                 filter: 'drop-shadow(0 2px 10px rgba(181,27,131,0.28))',
               }}
-              aria-label="EZHIL HOSPITAL & FERTILITY CENTRE"
+              aria-label={hospitalBrandName}
             >
-              EZHIL HOSPITAL &amp; FERTILITY CENTRE
+              {hospitalBrandName}
             </div>
             <div
-              className="text-xs sm:text-[13px] xl:text-[14px] font-black text-[#1538B8] tracking-wider uppercase mt-0.5 leading-tight"
+              className={`font-black text-[#1538B8] mt-0.5 leading-tight ${
+                isTamil
+                  ? 'text-[12px] sm:text-[13px] xl:text-[14px]'
+                  : 'text-xs sm:text-[13px] xl:text-[14px] tracking-wider uppercase'
+              }`}
               style={{ fontWeight: 900 }}
             >
-              DR.C.SENTHILVADIVU
+              {doctorBrandName}
             </div>
             <div
-              className="text-[11px] sm:text-xs font-extrabold text-[#B51B83] tracking-widest uppercase leading-tight mt-0.5"
+              className={`font-extrabold text-[#B51B83] leading-tight mt-0.5 ${
+                isTamil
+                  ? 'text-[11px] sm:text-xs'
+                  : 'text-[11px] sm:text-xs tracking-widest uppercase'
+              }`}
               style={{ fontWeight: 800 }}
             >
-              Founder
+              {founderDesignation}
             </div>
           </div>
         )}
