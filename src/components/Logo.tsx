@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BabyHeartSymbol } from './BabyHeartSymbol';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
 
 interface LogoProps {
   variant?: 'light' | 'dark' | 'footer';
@@ -14,6 +16,8 @@ const LOGO_SOURCES = ['/ezhil-logo.svg', '/ezhil-logo.png'];
 export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = true }) => {
   const [srcIndex, setSrcIndex] = useState(0);
   const [allFailed, setAllFailed] = useState(false);
+  const { language } = useLanguage();
+  const h = UI_TEXT[language].header;
 
   const handleError = () => {
     if (srcIndex + 1 < LOGO_SOURCES.length) {
@@ -29,7 +33,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
     <Link
       to="/"
       className={`inline-flex items-center gap-2.5 sm:gap-4 group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl py-1 px-1 min-w-0 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
-      aria-label="Ezhil Hospital & Fertility Centre — Home"
+      aria-label={h.logoAria}
     >
       <div className="flex items-center gap-2.5 sm:gap-3.5 xl:gap-4 min-w-0">
         {/* ── Official Hospital Logo Badge ── */}
@@ -114,7 +118,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
           {/* Symbol scales gently on hover with the logo */}
           <div
             className="flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
-            title="Ezhil Hospital — caring for new life"
+            title={h.symbolTitle}
           >
             <BabyHeartSymbol
               size={isFooter ? 54 : 54}

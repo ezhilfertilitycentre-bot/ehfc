@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, UserCheck, Activity, Sparkles, HeartHandshake, Dna, Microscope, ShieldCheck, Clock, Stethoscope, Smile, Shield, Building2 } from 'lucide-react';
 import type { ServiceItem } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
 
 const iconMap: Record<string, React.ReactNode> = {
   UserCheck: <UserCheck className="w-6 h-6" />,
@@ -23,6 +25,9 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
+  const { language } = useLanguage();
+  const learnDetails = UI_TEXT[language].common.learnDetails;
+
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-soft border border-slate-100 hover:border-pink-200 transition-all duration-300 shadow-hover flex flex-col justify-between group">
       <div>
@@ -65,7 +70,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
           to={service.path}
           className="inline-flex items-center gap-2 text-sm font-extrabold text-[#B51B83] group-hover:text-[#1538B8] transition-colors pt-3 border-t border-slate-100 w-full"
         >
-          <span>Learn Details</span>
+          <span>{learnDetails}</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

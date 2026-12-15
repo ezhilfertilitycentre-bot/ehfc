@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { AchievementsTicker } from './components/AchievementsTicker';
+import { LanguageProvider } from './context/LanguageContext';
+import { LanguagePopup } from './components/LanguagePopup';
 
 import { Home } from './pages/Home';
 import { About } from './pages/About';
@@ -37,9 +39,11 @@ const ScrollToTop: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen bg-white text-[#30323A]">
+    <LanguageProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <LanguagePopup />
+        <div className="flex flex-col min-h-screen bg-white text-[#30323A]">
         <Header />
         <AchievementsTicker />
         <main className="flex-grow">
@@ -87,8 +91,9 @@ export const App: React.FC = () => {
           </Routes>
         </main>
         <Footer />
-      </div>
-    </BrowserRouter>
+        </div>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 };
 

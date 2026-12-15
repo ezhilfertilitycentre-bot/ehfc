@@ -2,8 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, ChevronDown, Menu, X, Calendar, MapPin, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { Logo } from './Logo';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { HOSPITAL_INFO } from '../data/hospitalData';
 import { SERVICE_CATEGORY_LINKS, SPECIALITY_GUIDE_LINKS } from '../data/navigationData';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT, getNavLabel } from '../i18n/uiTranslations';
+import { useLocalizedHospitalData } from '../i18n/servicesDataTa';
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -11,6 +15,10 @@ export const Header: React.FC = () => {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileServicesExpanded, setIsMobileServicesExpanded] = useState(false);
   const location = useLocation();
+  const { language } = useLanguage();
+  const h = UI_TEXT[language].header;
+  const c = UI_TEXT[language].common;
+  const { hospitalInfo } = useLocalizedHospitalData();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,11 +47,11 @@ export const Header: React.FC = () => {
           <div className="flex items-center flex-wrap gap-4 justify-center sm:justify-start">
             <span className="flex items-center gap-1.5 font-medium">
               <MapPin className="w-3.5 h-3.5 text-pink-200" />
-              <span>Harur, Dharmapuri (DT), Tamil Nadu</span>
+              <span>{h.location}</span>
             </span>
             <span className="hidden md:flex items-center gap-1.5 text-pink-100">
               <Clock className="w-3.5 h-3.5" />
-              <span>24/7 Maternity &amp; Emergency Care</span>
+              <span>{h.emergency247}</span>
             </span>
           </div>
 
@@ -51,7 +59,7 @@ export const Header: React.FC = () => {
             <a
               href={`tel:${HOSPITAL_INFO.actionPhone}`}
               className="flex items-center gap-1.5 hover:text-pink-200 transition-colors font-semibold"
-              title="Call Action Phone"
+              title={h.callActionTitle}
             >
               <Phone className="w-3.5 h-3.5" />
               <span>{HOSPITAL_INFO.actionPhone}</span>
@@ -63,13 +71,13 @@ export const Header: React.FC = () => {
               <span>/ {HOSPITAL_INFO.primaryPhone}</span>
             </a>
             <a
-              href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}?text=${encodeURIComponent(HOSPITAL_INFO.whatsappMessage)}`}
+              href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}?text=${encodeURIComponent(hospitalInfo.whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-0.5 rounded-full font-medium transition-colors"
             >
               <MessageCircle className="w-3 h-3" />
-              <span>WhatsApp</span>
+              <span>{h.whatsapp}</span>
             </a>
           </div>
         </div>
@@ -82,21 +90,21 @@ export const Header: React.FC = () => {
           <Logo />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 flex-shrink-0">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 flex-shrink-0">
             <Link
               to="/"
-              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
-              Home
+              {h.home}
             </Link>
 
             <Link
               to="/about"
-              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
-              About Us
+              {h.about}
             </Link>
 
             {/* Services Dropdown */}
@@ -107,7 +115,7 @@ export const Header: React.FC = () => {
             >
               <Link
                 to="/services"
-                className={`flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
+                className={`flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
                   location.pathname.includes('/causes') ||
                   location.pathname.includes('/fertility-evaluation') ||
                   location.pathname.includes('/endometriosis') ||
@@ -117,24 +125,24 @@ export const Header: React.FC = () => {
                   : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                   }`}
               >
-                <span>Services &amp; Specialities</span>
+                <span>{h.services}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`} />
               </Link>
 
               {/* Compact 2-Column Category Dropdown */}
               {isServicesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[640px] max-h-[78vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-4 mt-1 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[660px] max-h-[78vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-4 mt-1 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   {/* Top Bar: Direct Link to Master Directory */}
                   <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-slate-100">
                     <span className="text-xs font-extrabold text-[#1538B8] uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#B51B83]" />
-                      <span>{categoryLinks.length} Clinical Service Categories</span>
+                      <span>{categoryLinks.length} {h.categoriesCountSuffix}</span>
                     </span>
                     <Link
                       to="/services"
                       className="text-xs font-bold text-[#B51B83] hover:text-[#1538B8] transition-colors inline-flex items-center gap-1"
                     >
-                      <span>View All Directory</span>
+                      <span>{h.viewAllDirectory}</span>
                       <ArrowRight className="w-3 h-3" />
                     </Link>
                   </div>
@@ -153,22 +161,22 @@ export const Header: React.FC = () => {
                         <span className="w-4 text-[10px] text-slate-400 font-mono">
                           {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </span>
-                        <span className="truncate">{item.name}</span>
+                        <span className="truncate">{getNavLabel(item.path, item.name, language)}</span>
                       </Link>
                     ))}
                   </div>
 
                   {/* Bottom Strip: Quick Access to Preserved Clinical Guides */}
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 bg-slate-50/70 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-[11px]">
-                    <span className="text-slate-500 font-semibold">Specialised Guides:</span>
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 bg-slate-50/70 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-[11px] gap-2">
+                    <span className="text-slate-500 font-semibold flex-shrink-0">{h.specialisedGuides}</span>
+                    <div className="flex items-center gap-2 flex-wrap justify-end">
                       {specialityGuides.map((guide) => (
                         <Link
                           key={guide.path}
                           to={guide.path}
                           className="font-medium text-[#B51B83] hover:underline"
                         >
-                          {guide.name}
+                          {getNavLabel(guide.path, guide.name, language)}
                         </Link>
                       ))}
                     </div>
@@ -179,32 +187,36 @@ export const Header: React.FC = () => {
 
             <Link
               to="/contact"
-              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
-              Contact Us
+              {h.contact}
             </Link>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
+          {/* Action CTAs + Desktop Language Switcher */}
+          <div className="hidden sm:flex items-center gap-2 xl:gap-3 flex-shrink-0">
+            <LanguageSwitcher className="hidden lg:inline-flex" />
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#B51B83] hover:bg-[#9B146E] text-white px-3.5 xl:px-4 py-2 rounded-lg font-bold text-sm whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 bg-[#B51B83] hover:bg-[#9B146E] text-white px-3 xl:px-4 py-2 rounded-lg font-bold text-xs xl:text-sm whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <Calendar className="w-4 h-4" />
-              <span>Book Appointment</span>
+              <span>{h.bookAppointment}</span>
             </Link>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-700 hover:text-[#B51B83] hover:bg-pink-50 focus:outline-none flex-shrink-0"
-            aria-label="Toggle navigation menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Language Switcher & Hamburger Button */}
+          <div className="flex items-center gap-1.5 lg:hidden flex-shrink-0">
+            <LanguageSwitcher compact />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 rounded-lg text-slate-700 hover:text-[#B51B83] hover:bg-pink-50 focus:outline-none"
+              aria-label={h.toggleMenuLabel}
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -217,7 +229,7 @@ export const Header: React.FC = () => {
               className={`px-4 py-2.5 rounded-lg text-base font-semibold ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:bg-slate-50'
                 }`}
             >
-              Home
+              {h.home}
             </Link>
 
             <Link
@@ -225,7 +237,7 @@ export const Header: React.FC = () => {
               className={`px-4 py-2.5 rounded-lg text-base font-semibold ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:bg-slate-50'
                 }`}
             >
-              About Us
+              {h.about}
             </Link>
 
             {/* Mobile Services Accordion */}
@@ -234,7 +246,7 @@ export const Header: React.FC = () => {
                 onClick={() => setIsMobileServicesExpanded(!isMobileServicesExpanded)}
                 className="w-full flex items-center justify-between px-4 py-2 text-sm font-bold text-[#1538B8]"
               >
-                <span>Services &amp; Specialities ({categoryLinks.length})</span>
+                <span>{h.services} ({categoryLinks.length})</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${isMobileServicesExpanded ? 'rotate-180' : ''}`} />
               </button>
 
@@ -244,7 +256,7 @@ export const Header: React.FC = () => {
                     to="/services"
                     className="block px-4 py-2 text-xs font-bold text-[#B51B83] bg-pink-50 rounded-lg"
                   >
-                    → All Services Directory (Overview)
+                    {h.allServicesOverview}
                   </Link>
                   {categoryLinks.map((item, idx) => (
                     <Link
@@ -253,13 +265,13 @@ export const Header: React.FC = () => {
                       className={`block px-4 py-1.5 text-xs font-medium ${isActive(item.path) ? 'text-[#B51B83] font-bold' : 'text-slate-600 hover:text-[#1538B8]'
                         }`}
                     >
-                      {idx + 1}. {item.name}
+                      {idx + 1}. {getNavLabel(item.path, item.name, language)}
                     </Link>
                   ))}
 
                   <div className="pt-2 border-t border-slate-100 mt-2 px-4">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                      Speciality Clinical Guides:
+                      {h.specialityGuidesHeader}
                     </span>
                     {specialityGuides.map((guide) => (
                       <Link
@@ -267,7 +279,7 @@ export const Header: React.FC = () => {
                         to={guide.path}
                         className="block py-1 text-xs text-[#B51B83] font-semibold"
                       >
-                        • {guide.name}
+                        • {getNavLabel(guide.path, guide.name, language)}
                       </Link>
                     ))}
                   </div>
@@ -280,16 +292,22 @@ export const Header: React.FC = () => {
               className={`px-4 py-2.5 rounded-lg text-base font-semibold ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:bg-slate-50'
                 }`}
             >
-              Contact Us
+              {h.contact}
             </Link>
 
+            {/* Mobile Drawer Language Switcher */}
+            <div className="px-4 py-2 flex items-center justify-between border-t border-slate-100 mt-1">
+              <span className="text-xs font-bold text-slate-500">Language / மொழி</span>
+              <LanguageSwitcher />
+            </div>
+
             {/* Mobile CTAs */}
-            <div className="pt-4 flex flex-col gap-2">
+            <div className="pt-3 flex flex-col gap-2">
               <Link
                 to="/contact"
                 className="w-full text-center bg-[#B51B83] text-white py-3 rounded-lg font-bold shadow-md"
               >
-                Book Appointment
+                {h.bookAppointment}
               </Link>
 
               <a
@@ -297,7 +315,7 @@ export const Header: React.FC = () => {
                 className="w-full text-center border-2 border-[#1538B8] text-[#1538B8] py-2.5 rounded-lg font-bold flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4" />
-                <span>Call {HOSPITAL_INFO.actionPhone}</span>
+                <span>{c.callPrefix} {HOSPITAL_INFO.actionPhone}</span>
               </a>
             </div>
           </div>

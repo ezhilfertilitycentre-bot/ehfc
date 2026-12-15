@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Home } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
 
 interface BreadcrumbProps {
   items: { label: string; path?: string }[];
@@ -10,6 +12,8 @@ interface BreadcrumbProps {
 
 export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className = '', variant = 'light' }) => {
   const isDark = variant === 'dark';
+  const { language } = useLanguage();
+  const homeLabel = UI_TEXT[language].common.home;
 
   return (
     <nav
@@ -29,7 +33,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className = '', v
             }`}
           >
             <Home className="w-3.5 h-3.5" />
-            <span>Home</span>
+            <span>{homeLabel}</span>
           </Link>
         </li>
         {items.map((item, index) => {

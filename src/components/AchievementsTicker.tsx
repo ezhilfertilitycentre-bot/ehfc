@@ -1,6 +1,6 @@
 import React from 'react';
 import { Activity, Heart, ShieldCheck, Sparkles } from 'lucide-react';
-import { TICKER_ACHIEVEMENTS } from '../data/hospitalData';
+import { useLocalizedHospitalData } from '../i18n/servicesDataTa';
 
 const iconMap: Record<string, React.ReactNode> = {
   Activity: <Activity className="w-4 h-4 text-pink-300 flex-shrink-0" />,
@@ -10,8 +10,9 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export const AchievementsTicker: React.FC = () => {
+  const { tickerAchievements } = useLocalizedHospitalData();
   // 4 items repeated twice per half (8 items per half, 16 total) gives a continuous stream
-  const set = [...TICKER_ACHIEVEMENTS, ...TICKER_ACHIEVEMENTS];
+  const set = [...tickerAchievements, ...tickerAchievements];
   const tickerItems = [...set, ...set];
 
   return (
