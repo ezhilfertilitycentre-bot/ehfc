@@ -3,51 +3,24 @@ import { Link } from 'react-router-dom';
 import { MetaTags } from '../components/MetaTags';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ArrowRight, Stethoscope, HeartHandshake, HeartPulse, Microscope, Shield, ChevronLeft } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
 
-const SEPARATED_PAGES = [
-  {
-    title: 'Diagnostics Services',
-    desc: 'Dedicated X-ray radiography, 12-lead ECG, laboratory investigations, and Lakshmi Scans ultrasound coordination.',
-    path: '/services/diagnostics',
-    badge: 'Diagnostics Wing',
-    icon: Microscope
-  },
-  {
-    title: 'ENT Services',
-    desc: 'Dedicated Ear, Nose and Throat outpatient consultations and clinical evaluations.',
-    path: '/services/ent',
-    badge: 'Ear, Nose & Throat',
-    icon: Stethoscope
-  },
-  {
-    title: 'Oncology Services',
-    desc: 'Dedicated oncology consultations, symptomatic supportive care, and surgical evaluation pathways.',
-    path: '/services/oncology',
-    badge: 'Oncology & Supportive Care',
-    icon: HeartHandshake
-  },
-  {
-    title: 'Diabetology Services',
-    desc: 'Dedicated diabetes-related consultation, blood glucose review, and ongoing lifestyle guidance.',
-    path: '/services/diabetology',
-    badge: 'Diabetes Care',
-    icon: HeartPulse
-  },
-  {
-    title: 'Male Sexual Health & Sexual Medicine',
-    desc: 'Confidential clinical evaluation for erectile dysfunction, hormonal balance, and male sexual wellness.',
-    path: '/sexual-medicine',
-    badge: 'Speciality Guide',
-    icon: Shield
-  }
-];
+const ICONS = [Microscope, Stethoscope, HeartHandshake, HeartPulse, Shield];
 
 export const OtherSpecialitiesLegacy: React.FC = () => {
+  const { language } = useLanguage();
+  const os = UI_TEXT[language].otherSpecialitiesLegacy;
+  const osTa = UI_TEXT.ta.otherSpecialitiesLegacy;
+  const c = UI_TEXT[language].common;
+
   return (
     <>
       <MetaTags
-        title="Specialities & Diagnostic Services Directory - Ezhil Hospital & Fertility Centre"
-        description="Explore individual pages for Diagnostics Services, ENT Services, Oncology Services, Diabetology Services, and Male Sexual Health at Ezhil Hospital & Fertility Centre, Dharmapuri."
+        title={UI_TEXT.en.otherSpecialitiesLegacy.metaTitle}
+        description={UI_TEXT.en.otherSpecialitiesLegacy.metaDesc}
+        taTitle={osTa.metaTitle}
+        taDescription={osTa.metaDesc}
         canonicalPath="/services/other-specialities"
       />
 
@@ -55,30 +28,30 @@ export const OtherSpecialitiesLegacy: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Breadcrumb
             items={[
-              { label: 'Services & Specialities', path: '/services' },
-              { label: 'Specialities Directory' }
+              { label: c.servicesAndSpecialities, path: '/services' },
+              { label: os.breadcrumbLabel }
             ]}
           />
 
           <div className="max-w-3xl space-y-3">
             <h1 className="text-3xl sm:text-4xl font-black text-[#1538B8] tracking-tight">
-              Individual Specialities &amp; Diagnostic Pages
+              {os.heading}
             </h1>
             <p className="text-slate-600 text-base leading-relaxed">
-              Each medical speciality and diagnostic wing now has its own dedicated page. Select any department below to view confirmed services and consultation details.
+              {os.intro}
             </p>
             <Link
               to="/services"
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B51B83] hover:text-[#1538B8] transition-colors pt-1"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>View Master Services &amp; Specialities Directory</span>
+              <span>{os.backLink}</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SEPARATED_PAGES.map((item) => {
-              const Icon = item.icon;
+            {os.items.map((item, idx) => {
+              const Icon = ICONS[idx] || Stethoscope;
               return (
                 <Link
                   key={item.path}
@@ -103,7 +76,7 @@ export const OtherSpecialitiesLegacy: React.FC = () => {
                   </div>
 
                   <div className="pt-5 mt-5 border-t border-slate-100 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#B51B83] group-hover:text-[#1538B8]">
-                    <span>Explore Services</span>
+                    <span>{c.exploreServices}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>

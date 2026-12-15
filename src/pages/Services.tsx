@@ -4,6 +4,10 @@ import { MetaTags } from '../components/MetaTags';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HOSPITAL_INFO } from '../data/hospitalData';
 import { SERVICE_CATEGORIES } from '../data/servicesData';
+import { useLanguage } from '../context/LanguageContext';
+import { PAGES_TRANSLATIONS } from '../i18n/pagesTranslations';
+import { UI_TEXT } from '../i18n/uiTranslations';
+import { DEPARTMENT_TABS_TA, useLocalizedServiceCategories } from '../i18n/servicesDataTa';
 import {
   Sparkles,
   ShieldCheck,
@@ -37,10 +41,15 @@ const DEPARTMENT_TABS = [
 
 export const Services: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState<string>('all');
+  const { language } = useLanguage();
+  const sd = PAGES_TRANSLATIONS[language].servicesDir;
+  const sdTa = PAGES_TRANSLATIONS.ta.servicesDir;
+  const c = UI_TEXT[language].common;
+  const categories = useLocalizedServiceCategories();
 
   const filteredCategories = selectedTab === 'all'
-    ? SERVICE_CATEGORIES
-    : SERVICE_CATEGORIES.filter((c) => c.departmentGroup === selectedTab);
+    ? categories
+    : categories.filter((cItem) => cItem.departmentGroup === selectedTab);
 
   const renderIcon = (name: string, className = "w-5 h-5") => {
     switch (name) {
@@ -64,8 +73,10 @@ export const Services: React.FC = () => {
   return (
     <>
       <MetaTags
-        title="Services & Specialities Directory - Ezhil Hospital & Fertility Centre"
-        description={`Explore the complete master directory of all ${SERVICE_CATEGORIES.length} clinical departments at Ezhil Hospital & Fertility Centre, Dharmapuri. Click through to individual pages for IVF, Gynaecology, Maternity, Surgery, Diagnostics, Lakshmi Scans, Pharmacy, ENT, Oncology, Diabetology, Vaccination, and Home Care.`}
+        title={PAGES_TRANSLATIONS.en.servicesDir.metaTitle}
+        description={PAGES_TRANSLATIONS.en.servicesDir.metaDesc}
+        taTitle={sdTa.metaTitle}
+        taDescription={sdTa.metaDesc}
         canonicalPath="/services"
       />
 
@@ -74,7 +85,7 @@ export const Services: React.FC = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="/images/fertility-hero.jpg"
-            alt="Ezhil Hospital & Fertility Centre Services Directory"
+            alt={sd.heroImgAlt}
             className="w-full h-full object-cover object-[center_35%]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B1B61]/95 via-[#1538B8]/90 to-[#B51B83]/85" />
@@ -85,25 +96,25 @@ export const Services: React.FC = () => {
           <div className="max-w-3xl space-y-4 animate-fade-up">
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-pink-200">
               <Sparkles className="w-4 h-4 text-pink-300" />
-              <span>Hospital Master Directory</span>
+              <span>{sd.heroBadge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white drop-shadow-md">
-              Services &amp; Specialities
+              {sd.heroTitle}
             </h1>
 
             <p className="text-blue-100 text-base sm:text-lg leading-relaxed drop-shadow-sm">
-              Discover our {SERVICE_CATEGORIES.length} dedicated clinical departments. Select any category card below to view its full services list, specialized procedures, and clinical guides.
+              {sd.heroDescPrefix} {categories.length} {sd.heroDescSuffix}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90">
               <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
                 <ShieldCheck className="w-4 h-4 text-pink-300" />
-                <span>{SERVICE_CATEGORIES.length} Individual Department Pages</span>
+                <span>{categories.length} {sd.pagesBadgeSuffix}</span>
               </div>
               <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
                 <Clock className="w-4 h-4 text-pink-300" />
-                <span>24/7 Maternity &amp; Emergency Care</span>
+                <span>{sd.emergencyBadge}</span>
               </div>
             </div>
           </div>
@@ -113,14 +124,14 @@ export const Services: React.FC = () => {
       {/* Main Directory Body */}
       <div className="bg-slate-50/70 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumb items={[{ label: 'Services & Specialities Directory' }]} />
+          <Breadcrumb items={[{ label: sd.breadcrumb }]} />
 
           {/* Department Filter Tabs */}
           <div className="my-8 sm:my-10">
             <div className="flex items-center gap-2 mb-3">
               <Filter className="w-4 h-4 text-[#B51B83]" />
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#30323A]">
-                Filter by Department Wing:
+                {sd.filterLabel}
               </span>
             </div>
 
@@ -135,7 +146,7 @@ export const Services: React.FC = () => {
                       : 'bg-white text-slate-700 hover:text-[#1538B8] hover:bg-slate-100 border border-slate-200'
                   }`}
                 >
-                  {tab.label}
+                  {language === 'ta' && DEPARTMENT_TABS_TA[tab.id] ? DEPARTMENT_TABS_TA[tab.id] : tab.label}
                 </button>
               ))}
             </div>
@@ -207,7 +218,7 @@ export const Services: React.FC = () => {
                     {/* Preview of Services */}
                     <div className="pt-2 border-t border-slate-100 space-y-1.5">
                       <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-                        Included Clinical Offerings ({category.services.length}):
+                        {sd.includedOfferingsPrefix} ({category.services.length}):
                       </span>
                       <ul className="text-xs text-slate-700 space-y-1">
                         {category.services.slice(0, 3).map((s, idx) => (
@@ -218,7 +229,7 @@ export const Services: React.FC = () => {
                         ))}
                         {category.services.length > 3 && (
                           <li className="text-[11px] font-bold text-[#1538B8] pt-0.5">
-                            +{category.services.length - 3} more services on dedicated page...
+                            +{category.services.length - 3} {sd.moreServicesSuffix}
                           </li>
                         )}
                       </ul>
@@ -232,7 +243,7 @@ export const Services: React.FC = () => {
                     to={`/services/${category.slug}`}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 hover:bg-[#B51B83] text-[#1538B8] hover:text-white font-extrabold text-xs uppercase tracking-wider border border-slate-200/80 hover:border-[#B51B83] shadow-2xs hover:shadow-md transition-all duration-200 group/btn"
                   >
-                    <span>Explore Services</span>
+                    <span>{c.exploreServices}</span>
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -244,15 +255,15 @@ export const Services: React.FC = () => {
           <div className="mt-16 bg-gradient-to-r from-[#1538B8] via-[#0E2685] to-[#B51B83] rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center space-y-5">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-pink-200 mx-auto">
               <ShieldCheck className="w-4 h-4 text-pink-300" />
-              <span>Comprehensive Healthcare in Dharmapuri</span>
+              <span>{sd.ctaBadge}</span>
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Looking for a Specific Medical Procedure or Doctor Opinion?
+              {sd.ctaTitle}
             </h2>
 
             <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Our patient reception desk is available to assist you with specialty clinic schedules, diagnostic appointments, and consultation bookings.
+              {sd.ctaDesc}
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -260,7 +271,7 @@ export const Services: React.FC = () => {
                 to="/contact"
                 className="w-full sm:w-auto bg-[#B51B83] hover:bg-[#9B146E] text-white px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5"
               >
-                Contact &amp; Book Appointment
+                {sd.ctaButton}
               </Link>
 
               <a
@@ -268,7 +279,7 @@ export const Services: React.FC = () => {
                 className="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/30 text-white px-7 py-3 rounded-xl font-extrabold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-pink-300" />
-                <span>Call {HOSPITAL_INFO.actionPhone}</span>
+                <span>{c.callPrefix} {HOSPITAL_INFO.actionPhone}</span>
               </a>
             </div>
           </div>

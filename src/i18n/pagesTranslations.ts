@@ -85,7 +85,7 @@ export const PAGES_TRANSLATIONS = {
       heritageTitle: 'Our Healthcare Heritage & Vision',
       heritageSubtitle: 'Serving Dharmapuri with Trust & Medical Excellence Since 1998',
       founderLabel: 'Founder:',
-      founderName: 'Dr. Senthil Vadivu',
+      founderName: 'DR.C.SENTHILVADIVU',
       heritageP1Prefix: 'Founded by',
       heritageP1Suffix:
         'on 4th June 1998, an enduring dedication to accessible, compassionate, and patient-centred healthcare has guided the journey of Ezhil Hospital & Fertility Centre. From our earliest days as a community clinic to our growth into a modern multispeciality surgical hospital and comprehensive fertility centre, our institution remains steadfast in its commitment to clinical quality, advanced technology, and patient well-being.',
@@ -541,7 +541,7 @@ export const PAGES_TRANSLATIONS = {
       heritageTitle: 'எங்கள் மருத்துவப் பாரம்பரியம் & தொலைநோக்கு',
       heritageSubtitle: '1998 முதல் நம்பிக்கை மற்றும் மருத்துவச் சிறப்புடன் தருமபுரிக்குச் சேவை',
       founderLabel: 'நிறுவனர்:',
-      founderName: 'டாக்டர் சி. செந்தில்வடிவு (Dr. Senthil Vadivu)',
+      founderName: 'டாக்டர் சி. செந்தில்வடிவு (DR.C.SENTHILVADIVU)',
       heritageP1Prefix: '1998 ஜூன் 4 அன்று',
       heritageP1Suffix:
         ' அவர்களால் நிறுவப்பட்ட எழில் மருத்துவமனை & கருத்தரிப்பு மையத்தின் பயணத்தை எளிதில் அணுகக்கூடிய, பரிவான, நோயாளி நலன் சார்ந்த மருத்துவ அர்ப்பணிப்பு வழிநடத்தி வருகிறது. ஒரு சமூக கிளினிக்காகத் தொடங்கி நவீன பல்துறை அறுவை சிகிச்சை மருத்துவமனையாகவும் முழுமையான கருத்தரிப்பு மையமாகவும் வளர்ந்த பிறகும், மருத்துவத் தரம் மற்றும் நோயாளி நலனில் எங்கள் நிறுவனம் உறுதியாக உள்ளது.',

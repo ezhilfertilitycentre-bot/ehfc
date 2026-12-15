@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Send, PhoneCall, CheckCircle, AlertCircle, Calendar, User, Phone, Mail, Stethoscope, Clock } from 'lucide-react';
 import { HOSPITAL_INFO } from '../data/hospitalData';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
 
 interface FormProps {
   compact?: boolean;
@@ -8,34 +10,28 @@ interface FormProps {
 }
 
 export const AppointmentForm: React.FC<FormProps> = ({ compact = false, className = '' }) => {
+  const { language } = useLanguage();
+  const af = UI_TEXT[language].appointmentForm;
+  const departments = af.departments;
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
     preferredDate: '',
-    department: 'Fertility Consultation',
+    department: departments[0],
     notes: ''
   });
 
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      department: departments[0]
+    }));
+  }, [language, departments]);
+
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  const departments = [
-    'Fertility Consultation & Evaluation',
-    'IUI & Ovulation Induction',
-    'IVF & ICSI Treatments',
-    'Diagnostics (X-ray / ECG / Laboratory)',
-    'Ultrasound & Scans (Lakshmi Scans)',
-    'Endometriosis Care',
-    'Cosmetic Gynaecology',
-    'Male Sexual Health & Medicine',
-    '24/7 Maternity & Surgical Care',
-    'ENT Consultation',
-    'Oncology Consultation & Supportive Care',
-    'Diabetology Consultation',
-    'Vaccination & Immunisation',
-    'Home Care Services Enquiry'
-  ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -49,17 +45,29 @@ export const AppointmentForm: React.FC<FormProps> = ({ compact = false, classNam
     e.preventDefault();
 
     if (!formData.fullName.trim()) {
-      setError('Please enter your full name.');
+      setError(af.errName);
       return;
     }
 
     if (!formData.phone.trim() || formData.phone.trim().length < 8) {
-      setError('Please enter a valid phone number.');
+      setError(af.errPhone);
       return;
     }
 
     // Construct readable WhatsApp message
-    const message = `Hello Ezhil Hospital & Fertility Centre, I would like to submit an appointment enquiry:
+    const message =
+      language === 'ta'
+        ? `வணக்கம் எழில் மருத்துவமனை & கருத்தரிப்பு மையம், ஆலோசனை முன்பதிவு விசாரணையைச் சமர்ப்பிக்க விரும்புகிறேன்:
+
+*பெயர்:* ${formData.fullName.trim()}
+*தொலைபேசி:* ${formData.phone.trim()}
+${formData.email ? `*மின்னஞ்சல்:* ${formData.email.trim()}` : ''}
+${formData.preferredDate ? `*விரும்பும் தேதி:* ${formData.preferredDate}` : ''}
+*துறை/சேவை:* ${formData.department}
+${formData.notes ? `*கூடுதல் குறிப்புகள்:* ${formData.notes.trim()}` : ''}
+
+தயவுசெய்து நேர இருப்பையும் அடுத்தகட்ட விவரங்களையும் உறுதிப்படுத்தவும். நன்றி!`
+        : `Hello Ezhil Hospital & Fertility Centre, I would like to submit an appointment enquiry:
 
 *Name:* ${formData.fullName.trim()}
 *Phone:* ${formData.phone.trim()}
@@ -83,13 +91,13 @@ Please confirm availability and next steps. Thank you!`;
       <div className="mb-6">
         <div className="inline-flex items-center gap-2 bg-pink-100 text-[#B51B83] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
           <Calendar className="w-3.5 h-3.5" />
-          <span>Patient Direct Enquiry</span>
+          <span>{af.badge}</span>
         </div>
         <h3 className="text-2xl font-extrabold text-[#1538B8]">
-          Book a Consultation
+          {af.heading}
         </h3>
         <p className="text-slate-600 text-sm mt-1">
-          Fill in your details below to send an appointment enquiry via WhatsApp to our Dharmapuri hospital desk.
+          {af.subheading}
         </p>
       </div>
 
@@ -104,7 +112,8 @@ Please confirm availability and next steps. Thank you!`;
         <div className="mb-4 p-3 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 text-sm flex items-center gap-2 rounded">
           <CheckCircle className="w-5 h-5 flex-shrink-0 text-emerald-600" />
           <div>
-            <strong>Enquiry Prepared!</strong> WhatsApp has been launched with your enquiry message. If it didn't open automatically, you can also call us directly at <strong>{HOSPITAL_INFO.actionPhone}</strong>.
+            <strong>{af.successTitle}</strong> {af.successBody}{' '}
+            <strong>{HOSPITAL_INFO.actionPhone}</strong>.
           </div>
         </div>
       )}
@@ -115,7 +124,7 @@ Please confirm availability and next steps. Thank you!`;
           {/* Full Name */}
           <div>
             <label htmlFor="fullName" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Full Name *
+              {af.fullNameLabel}
             </label>
             <div className="relative">
               <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -126,7 +135,7 @@ Please confirm availability and next steps. Thank you!`;
                 required
                 value={formData.fullName}
                 onChange={handleChange}
-                placeholder="Enter your full name"
+                placeholder={af.fullNamePlaceholder}
                 className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B51B83] focus:bg-white transition-all"
               />
             </div>
@@ -135,7 +144,7 @@ Please confirm availability and next steps. Thank you!`;
           {/* Phone Number */}
           <div>
             <label htmlFor="phone" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Phone Number *
+              {af.phoneLabel}
             </label>
             <div className="relative">
               <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -146,7 +155,7 @@ Please confirm availability and next steps. Thank you!`;
                 required
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="e.g. 9442497622"
+                placeholder={af.phonePlaceholder}
                 className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B51B83] focus:bg-white transition-all"
               />
             </div>
@@ -155,7 +164,7 @@ Please confirm availability and next steps. Thank you!`;
           {/* Email (Optional) */}
           <div>
             <label htmlFor="email" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Email Address <span className="text-slate-400 font-normal">(Optional)</span>
+              {af.emailLabel} <span className="text-slate-400 font-normal">{af.optional}</span>
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -165,7 +174,7 @@ Please confirm availability and next steps. Thank you!`;
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="yourname@example.com"
+                placeholder={af.emailPlaceholder}
                 className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B51B83] focus:bg-white transition-all"
               />
             </div>
@@ -174,7 +183,7 @@ Please confirm availability and next steps. Thank you!`;
           {/* Preferred Date */}
           <div>
             <label htmlFor="preferredDate" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Preferred Date <span className="text-slate-400 font-normal">(Optional)</span>
+              {af.preferredDateLabel} <span className="text-slate-400 font-normal">{af.optional}</span>
             </label>
             <div className="relative">
               <input
@@ -193,7 +202,7 @@ Please confirm availability and next steps. Thank you!`;
         {/* Department / Service */}
         <div>
           <label htmlFor="department" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-            Department / Service of Interest
+            {af.departmentLabel}
           </label>
           <div className="relative">
             <Stethoscope className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -217,7 +226,7 @@ Please confirm availability and next steps. Thank you!`;
         {!compact && (
           <div>
             <label htmlFor="notes" className="block text-xs font-bold text-slate-700 uppercase mb-1">
-              Brief Symptoms or Message <span className="text-slate-400 font-normal">(Optional)</span>
+              {af.notesLabel} <span className="text-slate-400 font-normal">{af.optional}</span>
             </label>
             <textarea
               id="notes"
@@ -225,7 +234,7 @@ Please confirm availability and next steps. Thank you!`;
               rows={2}
               value={formData.notes}
               onChange={handleChange}
-              placeholder="Tell us briefly about your consultation requirements..."
+              placeholder={af.notesPlaceholder}
               className="w-full p-3 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#B51B83] focus:bg-white transition-all"
             />
           </div>
@@ -238,7 +247,7 @@ Please confirm availability and next steps. Thank you!`;
             className="w-full bg-[#B51B83] hover:bg-[#9B146E] text-white py-3.5 px-6 rounded-xl font-extrabold text-base shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 group transform hover:-translate-y-0.5 cursor-pointer"
           >
             <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            <span>Send Enquiry via WhatsApp</span>
+            <span>{af.submitBtn}</span>
           </button>
         </div>
 
@@ -246,13 +255,13 @@ Please confirm availability and next steps. Thank you!`;
         <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
           <span className="flex items-center gap-1.5 text-slate-600 font-medium">
             <Clock className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Or call reception: </span>
+            <span>{af.orCallReception} </span>
             <a href={`tel:${HOSPITAL_INFO.actionPhone}`} className="font-bold text-[#1538B8] hover:underline">
               {HOSPITAL_INFO.actionPhone}
             </a>
           </span>
           <span className="text-slate-400 text-center sm:text-right">
-            Enquiry message prefilled. Does not guarantee instant booking.
+            {af.disclaimer}
           </span>
         </div>
       </form>

@@ -23,7 +23,7 @@ interface CategoryTranslation {
   badge: string;
   customVisualTitle?: string;
   customVisualFeatures?: string[];
-  services: { name: string; note?: string }[];
+  services: { name: string; note?: string; isSubjectToConfirmation?: boolean }[];
   clinicalHighlights: { title: string; desc: string }[];
   verificationNote?: string;
   clinicalDetailGuides?: { title: string; desc: string }[];

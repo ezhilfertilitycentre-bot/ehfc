@@ -3,7 +3,10 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { MetaTags } from '../components/MetaTags';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HOSPITAL_INFO } from '../data/hospitalData';
-import { getCategoryBySlug, SERVICE_CATEGORIES } from '../data/servicesData';
+import { getCategoryBySlug } from '../data/servicesData';
+import { useLanguage } from '../context/LanguageContext';
+import { UI_TEXT } from '../i18n/uiTranslations';
+import { SERVICE_CATEGORIES_TA, useLocalizedHospitalData, useLocalizedServiceCategories } from '../i18n/servicesDataTa';
 import {
   Sparkles,
   ShieldCheck,
@@ -37,12 +40,21 @@ interface Props {
 export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
   const { slug: routeSlug } = useParams<{ slug: string }>();
   const activeSlug = forcedSlug || routeSlug;
+  const { language } = useLanguage();
+  const c = UI_TEXT[language].common;
+  const localizedCategories = useLocalizedServiceCategories();
+  const { hospitalInfo } = useLocalizedHospitalData();
 
-  const category = activeSlug ? getCategoryBySlug(activeSlug) : undefined;
+  const enCategory = activeSlug ? getCategoryBySlug(activeSlug) : undefined;
+  const category = activeSlug
+    ? localizedCategories.find((cat) => cat.slug === activeSlug)
+    : undefined;
 
-  if (!category) {
+  if (!category || !enCategory) {
     return <Navigate to="/services" replace />;
   }
+
+  const taCat = SERVICE_CATEGORIES_TA[category.slug];
 
   // Icon mapping
   const renderIcon = (name: string, className = "w-5 h-5") => {
@@ -65,14 +77,20 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
   };
 
   const relatedCategories = category.relatedCategorySlugs
-    .map((s) => getCategoryBySlug(s))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+    .map((s) => localizedCategories.find((cat) => cat.slug === s))
+    .filter((cat): cat is NonNullable<typeof cat> => Boolean(cat));
 
   return (
     <>
       <MetaTags
-        title={`${category.title} - Ezhil Hospital & Fertility Centre`}
-        description={`${category.shortDesc} Explore full services, clinical procedures, and specialist consultations at Ezhil Hospital, Dharmapuri.`}
+        title={`${enCategory.title} - Ezhil Hospital & Fertility Centre`}
+        description={`${enCategory.shortDesc} Explore full services, clinical procedures, and specialist consultations at Ezhil Hospital, Dharmapuri.`}
+        taTitle={taCat ? `${taCat.title} - எழில் மருத்துவமனை & கருத்தரிப்பு மையம்` : undefined}
+        taDescription={
+          taCat
+            ? `${taCat.shortDesc} தருமபுரி எழில் மருத்துவமனையில் முழுச் சேவைகள் மற்றும் சிறப்பு ஆலோசனைகளை அறியவும்.`
+            : undefined
+        }
         canonicalPath={`/services/${category.slug}`}
       />
 
@@ -89,7 +107,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
             <Breadcrumb
               variant="dark"
               items={[
-                { label: 'Services & Specialities', path: '/services' },
+                { label: c.servicesAndSpecialities, path: '/services' },
                 { label: category.title }
               ]}
             />
@@ -108,7 +126,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                 </span>
                 <span className="text-xs font-semibold text-blue-200 flex items-center gap-1 bg-white/10 px-3 py-1 rounded-full">
                   <Clock className="w-3.5 h-3.5" />
-                  <span>Dharmapuri, Tamil Nadu</span>
+                  <span>{c.dharmapuriTN}</span>
                 </span>
               </div>
 
@@ -131,7 +149,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   className="inline-flex items-center gap-2 bg-[#B51B83] hover:bg-[#9B146E] text-white px-6 py-3 rounded-xl font-extrabold text-sm shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>{category.slug === 'home-care' ? 'Contact Us for Home Care Enquiry' : 'Book Department Appointment'}</span>
+                  <span>{category.slug === 'home-care' ? c.homeCareEnquiryCta : c.bookDeptAppointment}</span>
                 </Link>
 
                 <a
@@ -139,7 +157,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors"
                 >
                   <Phone className="w-4 h-4 text-pink-300" />
-                  <span>Call {HOSPITAL_INFO.actionPhone}</span>
+                  <span>{c.callPrefix} {HOSPITAL_INFO.actionPhone}</span>
                 </a>
               </div>
             </div>
@@ -156,7 +174,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent flex flex-col justify-end p-6 text-white">
                     <span className="text-xs font-bold text-pink-300 uppercase tracking-wider">
-                      Ezhil Hospital &amp; Fertility Centre
+                      {hospitalInfo.name}
                     </span>
                     <span className="text-white font-extrabold text-base sm:text-lg mt-0.5 drop-shadow-sm">
                       {category.title}
@@ -175,7 +193,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                       {renderIcon(category.iconName, "w-7 h-7")}
                     </div>
                     <span className="text-xs font-bold text-pink-200 uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full border border-white/20">
-                      Department Facility
+                      {c.departmentFacility}
                     </span>
                   </div>
 
@@ -201,8 +219,8 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
 
                   {/* Bottom Strip */}
                   <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-pink-200 font-medium">
-                    <span>Clinical Wing {category.number < 10 ? `0${category.number}` : category.number}</span>
-                    <span>Dharmapuri Facility</span>
+                    <span>{c.clinicalWing} {category.number < 10 ? `0${category.number}` : category.number}</span>
+                    <span>{c.dharmapuriFacility}</span>
                   </div>
                 </div>
               )}
@@ -223,7 +241,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
               className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B51B83] hover:text-[#1538B8] transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Back to All {SERVICE_CATEGORIES.length} Services &amp; Specialities Directory</span>
+              <span>{c.backToDirectory}</span>
             </Link>
           </div>
 
@@ -234,7 +252,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                 {renderIcon(category.iconName, "w-4 h-4")}
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#1538B8]">
-                Department Overview &amp; Clinical Scope
+                {c.departmentOverview}
               </h2>
             </div>
 
@@ -248,24 +266,24 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
               <div className="p-4 bg-amber-50/80 rounded-2xl border border-amber-200 text-amber-900 text-xs sm:text-sm leading-relaxed flex items-start gap-3 mt-4">
                 <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block font-bold">Important Clinical Note:</strong>
+                  <strong className="block font-bold">{c.importantClinicalNote}</strong>
                   <span>{category.verificationNote}</span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Speciality Deep Guides Callout (Causes of Infertility, Fertility Evaluation, Endometriosis, Cosmetic Gyn, Sexual Med) */}
+          {/* Speciality Deep Guides Callout */}
           {category.clinicalDetailGuides && category.clinicalDetailGuides.length > 0 && (
             <div className="bg-gradient-to-r from-pink-50 via-white to-blue-50 rounded-3xl p-6 sm:p-8 border-2 border-pink-200/80 shadow-md space-y-4">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#B51B83]" />
                 <h3 className="text-lg sm:text-xl font-extrabold text-[#1538B8]">
-                  Explore In-Depth Clinical Guides &amp; Educational Resources
+                  {c.exploreGuidesHeading}
                 </h3>
               </div>
               <p className="text-slate-600 text-xs sm:text-sm max-w-3xl">
-                We provide comprehensive dedicated medical guides to help patients understand causes, clinical diagnostics, and therapeutic options in detail:
+                {c.exploreGuidesDesc}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -277,7 +295,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   >
                     <div className="space-y-1.5 mb-4">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#B51B83] bg-pink-50 px-2.5 py-0.5 rounded-full inline-block">
-                        Clinical Speciality Guide
+                        {c.clinicalSpecialityGuide}
                       </span>
                       <h4 className="text-base font-extrabold text-[#1538B8] group-hover:text-[#B51B83] transition-colors flex items-center justify-between">
                         <span>{guide.title}</span>
@@ -288,7 +306,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                       </p>
                     </div>
                     <span className="text-xs font-bold text-[#B51B83] inline-flex items-center gap-1 group-hover:underline">
-                      <span>Read Complete Guide</span>
+                      <span>{c.readCompleteGuide}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </span>
                   </Link>
@@ -301,13 +319,13 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
           <div className="space-y-6">
             <div>
               <span className="text-xs font-extrabold text-[#B51B83] uppercase tracking-wider bg-pink-100 px-3 py-1 rounded-full">
-                {category.slug === 'home-care' ? 'Home Care Scope & Status' : 'Department Offerings'}
+                {category.slug === 'home-care' ? c.homeCareScopeBadge : c.departmentOfferingsBadge}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1538B8] mt-2">
-                Included Services &amp; Medical Procedures
+                {c.includedServicesHeading}
               </h2>
               <p className="text-slate-600 text-sm mt-1">
-                Every service item listed under this department at Ezhil Hospital &amp; Fertility Centre:
+                {c.includedServicesSub}
               </p>
             </div>
 
@@ -336,9 +354,9 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   {service.isSubjectToConfirmation && (
                     <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                       <span className="text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md font-semibold">
-                        Consult Doctor
+                        {c.consultDoctor}
                       </span>
-                      <span className="text-slate-400">Subject to schedule</span>
+                      <span className="text-slate-400">{c.subjectToSchedule}</span>
                     </div>
                   )}
                 </div>
@@ -350,7 +368,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
           {category.clinicalHighlights && category.clinicalHighlights.length > 0 && (
             <div className="space-y-6">
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#1538B8]">
-                Key Clinical Facilities &amp; Standards
+                {c.keyClinicalFacilities}
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -378,7 +396,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
           {relatedCategories.length > 0 && (
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4">
               <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                Related Hospital Departments &amp; Specialities
+                {c.relatedDepartments}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {relatedCategories.map((rel) => (
@@ -389,7 +407,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                   >
                     <div>
                       <span className="text-[10px] font-bold text-[#B51B83] uppercase tracking-wider block">
-                        Wing {rel.number < 10 ? `0${rel.number}` : rel.number}
+                        {c.wing} {rel.number < 10 ? `0${rel.number}` : rel.number}
                       </span>
                       <span className="text-sm font-bold text-slate-800 group-hover:text-[#1538B8] transition-colors">
                         {rel.title}
@@ -406,15 +424,15 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
           <div className="bg-gradient-to-r from-[#1538B8] via-[#0E2685] to-[#B51B83] rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center space-y-5">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-pink-200 mx-auto">
               <ShieldCheck className="w-4 h-4 text-pink-300" />
-              <span>Compassionate Healthcare Since 1998</span>
+              <span>{c.compassionateSince1998}</span>
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Have Questions About {category.title}?
+              {c.haveQuestionsAbout} {category.title}?
             </h2>
 
             <p className="text-blue-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Our patient coordination desk is available to assist you with appointment bookings, specialist consultation hours, and procedure preparations.
+              {c.coordinationDeskDesc}
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -422,7 +440,7 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                 to="/contact"
                 className="w-full sm:w-auto bg-[#B51B83] hover:bg-[#9B146E] text-white px-8 py-3.5 rounded-xl font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5"
               >
-                {category.slug === 'home-care' ? 'Contact Us — Enquire Now' : 'Book Consultation'}
+                {category.slug === 'home-care' ? c.homeCareEnquireNow : c.bookConsultation}
               </Link>
 
               <a
@@ -430,19 +448,19 @@ export const ServiceCategoryDetail: React.FC<Props> = ({ forcedSlug }) => {
                 className="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/30 text-white px-7 py-3 rounded-xl font-extrabold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4 text-pink-300" />
-                <span>Call {HOSPITAL_INFO.actionPhone}</span>
+                <span>{c.callPrefix} {HOSPITAL_INFO.actionPhone}</span>
               </a>
 
               <a
                 href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello, I would like to enquire about ${category.title} at Ezhil Hospital.`
+                  `${c.whatsappCategoryPrefix} ${category.title} ${c.whatsappCategorySuffix}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-3 rounded-xl font-extrabold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Enquiry</span>
+                <span>{c.whatsappEnquiry}</span>
               </a>
             </div>
           </div>
