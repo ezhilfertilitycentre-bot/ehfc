@@ -88,14 +88,14 @@ export const Header: React.FC = () => {
       <div
         className={`transition-all duration-200 ${
           isTamil
-            ? `px-2.5 sm:px-5 lg:px-3 xl:px-6 ${isScrolled ? 'py-2 shadow-md' : 'py-2.5 sm:py-4'}`
+            ? `px-2.5 sm:px-5 lg:px-3 xl:px-4 2xl:px-6 ${isScrolled ? 'py-2 shadow-md' : 'py-2.5 sm:py-4'}`
             : `px-3 sm:px-6 lg:px-8 ${isScrolled ? 'py-2.5 shadow-md' : 'py-3.5 sm:py-5'}`
         }`}
       >
         <div
           className={`mx-auto flex items-center justify-between ${
             isTamil
-              ? 'max-w-[1560px] gap-1.5 lg:gap-2 xl:gap-4'
+              ? 'max-w-[1560px] gap-1.5 lg:gap-1.5 xl:gap-3 2xl:gap-4'
               : 'max-w-[1480px] gap-2 lg:gap-4 xl:gap-5'
           }`}
         >
@@ -112,7 +112,7 @@ export const Header: React.FC = () => {
               to="/"
               className={`${
                 isTamil
-                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  ? 'px-1.5 min-[1400px]:px-2 2xl:px-2.5 text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[12.5px] 2xl:text-sm'
                   : 'px-2 xl:px-2.5 text-xs xl:text-sm'
               } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
@@ -124,7 +124,7 @@ export const Header: React.FC = () => {
               to="/about"
               className={`${
                 isTamil
-                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  ? 'px-1.5 min-[1400px]:px-2 2xl:px-2.5 text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[12.5px] 2xl:text-sm'
                   : 'px-2 xl:px-2.5 text-xs xl:text-sm'
               } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
@@ -142,7 +142,7 @@ export const Header: React.FC = () => {
                 to="/services"
                 className={`flex items-center gap-1 ${
                   isTamil
-                    ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                    ? 'px-1.5 min-[1400px]:px-2 2xl:px-2.5 text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[12.5px] 2xl:text-sm'
                     : 'px-2 xl:px-2.5 text-xs xl:text-sm'
                 } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
                   location.pathname.includes('/causes') ||
@@ -155,7 +155,11 @@ export const Header: React.FC = () => {
                   }`}
               >
                 <span>{h.services}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`${
+                    isTamil ? 'w-3.5 h-3.5 2xl:w-4 2xl:h-4' : 'w-4 h-4'
+                  } transition-transform duration-200 ${isServicesOpen ? 'rotate-180' : ''}`}
+                />
               </Link>
 
               {/* Compact 2-Column Category Dropdown */}
@@ -218,7 +222,7 @@ export const Header: React.FC = () => {
               to="/contact"
               className={`${
                 isTamil
-                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  ? 'px-1.5 min-[1400px]:px-2 2xl:px-2.5 text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[12.5px] 2xl:text-sm'
                   : 'px-2 xl:px-2.5 text-xs xl:text-sm'
               } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
@@ -230,15 +234,22 @@ export const Header: React.FC = () => {
           {/* Action CTAs + Desktop Language Switcher */}
           <div
             className={`hidden sm:flex items-center flex-shrink-0 ${
-              isTamil ? 'gap-1.5 xl:gap-2.5 lg:translate-y-1.5' : 'gap-2 xl:gap-3'
+              isTamil ? 'gap-1.5 xl:gap-2 2xl:gap-2.5 lg:translate-y-1.5' : 'gap-2 xl:gap-3'
             }`}
           >
-            <LanguageSwitcher className="hidden lg:inline-flex" />
+            {isTamil ? (
+              <>
+                <LanguageSwitcher compact className="hidden lg:inline-flex min-[1400px]:hidden" />
+                <LanguageSwitcher className="hidden min-[1400px]:inline-flex" />
+              </>
+            ) : (
+              <LanguageSwitcher className="hidden lg:inline-flex" />
+            )}
             <Link
               to="/contact"
               className={`inline-flex items-center gap-1.5 bg-[#B51B83] hover:bg-[#9B146E] text-white ${
                 isTamil
-                  ? 'px-2 xl:px-3.5 2xl:px-4 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  ? 'px-2 xl:px-2.5 min-[1400px]:px-3.5 2xl:px-4 text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[12.5px] 2xl:text-sm'
                   : 'px-3 xl:px-4 text-xs xl:text-sm'
               } py-2 rounded-lg font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5`}
             >

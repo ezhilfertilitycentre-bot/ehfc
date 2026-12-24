@@ -40,13 +40,13 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
     <Link
       to="/"
       className={`inline-flex items-center ${
-        isTamil && !isFooter ? 'gap-1.5 sm:gap-2.5 lg:gap-2 xl:gap-3 flex-1 lg:flex-initial' : 'gap-2.5 sm:gap-4'
+        isTamil && !isFooter ? 'gap-1.5 sm:gap-2.5 lg:gap-1.5 xl:gap-2 flex-1 lg:flex-none lg:flex-shrink-0' : 'gap-2.5 sm:gap-4'
       } group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl py-1 px-1 min-w-0 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
       aria-label={h.logoAria}
     >
       <div
         className={`flex items-center min-w-0 ${
-          isTamil && !isFooter ? 'gap-1.5 min-[390px]:gap-2 sm:gap-3 lg:gap-2 xl:gap-3' : 'gap-2.5 sm:gap-3.5 xl:gap-4'
+          isTamil && !isFooter ? 'gap-1.5 min-[390px]:gap-2 sm:gap-3 lg:gap-1.5 xl:gap-2.5' : 'gap-2.5 sm:gap-3.5 xl:gap-4'
         }`}
       >
         {/* ── Official Hospital Logo Badge ── */}
@@ -55,7 +55,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             isFooter
               ? 'w-14 h-14 sm:w-16 sm:h-16'
               : isTamil
-                ? 'w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 lg:w-10 lg:h-10 xl:w-14 xl:h-14 2xl:w-[62px] 2xl:h-[62px]'
+                ? 'w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-13 sm:h-13 md:w-14 md:h-14 lg:w-9 lg:h-9 xl:w-12 xl:h-12 2xl:w-[60px] 2xl:h-[60px]'
                 : 'w-12 h-12 sm:w-14 sm:h-14 xl:w-[64px] xl:h-[64px]'
           } rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300 bg-[#B51B83] p-[3px] ring-2 ring-[#B51B83]/35`}
         >
@@ -82,13 +82,13 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
 
         {/* ── Prominent Hospital Name Branding ── */}
         {showText && (
-          <div className="flex flex-col justify-center min-w-0">
+          <div className={`flex flex-col justify-center min-w-0 ${isTamil && !isFooter ? 'lg:min-w-max' : ''}`}>
             <div
               className={`text-shimmer font-black select-none py-0.5 ${
                 isTamil
                   ? isFooter
                     ? 'text-[14px] sm:text-[18px] md:text-[19px] leading-[1.38] md:leading-[1.25]'
-                    : 'text-[11.5px] min-[390px]:text-[13px] sm:text-[15px] md:text-[18px] lg:text-[12px] xl:text-[clamp(16px,1.35vw,21.5px)] lg:whitespace-nowrap leading-[1.42] sm:leading-[1.3] lg:leading-[1.2] break-words'
+                    : 'text-[11.5px] min-[390px]:text-[13px] sm:text-[15px] md:text-[18px] lg:text-[11px] xl:text-[14.5px] min-[1400px]:text-[17px] 2xl:text-[19.5px] lg:whitespace-nowrap leading-[1.42] sm:leading-[1.3] lg:leading-[1.2] break-words'
                   : `leading-[1.12] tracking-tight uppercase ${
                       isFooter
                         ? 'text-[17px] sm:text-[20px] md:text-[22px]'
@@ -112,7 +112,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             <div
               className={`font-black text-[#1538B8] mt-0.5 ${
                 isTamil
-                  ? 'text-[10.5px] min-[390px]:text-[11.5px] sm:text-[13px] lg:text-[12px] xl:text-[13.5px] min-[400px]:whitespace-nowrap leading-snug'
+                  ? 'text-[10.5px] min-[390px]:text-[11.5px] sm:text-[13px] lg:text-[10.5px] xl:text-[12px] 2xl:text-[13.5px] min-[400px]:whitespace-nowrap leading-snug'
                   : 'text-xs sm:text-[13px] xl:text-[14px] tracking-wider uppercase leading-tight'
               }`}
               style={{ fontWeight: 900 }}
@@ -122,7 +122,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             <div
               className={`font-extrabold text-[#B51B83] mt-0.5 ${
                 isTamil
-                  ? 'text-[10px] min-[390px]:text-[10.5px] sm:text-xs lg:text-[11px] xl:text-xs whitespace-nowrap leading-snug'
+                  ? 'text-[10px] min-[390px]:text-[10.5px] sm:text-xs lg:text-[10px] xl:text-[11px] 2xl:text-xs whitespace-nowrap leading-snug'
                   : 'text-[11px] sm:text-xs tracking-widest uppercase leading-tight'
               }`}
               style={{ fontWeight: 800 }}
@@ -137,7 +137,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
       {showText && (
         <div
           className={`flex items-center flex-shrink-0 ${
-            isTamil && !isFooter ? 'gap-1 sm:gap-2 lg:gap-1.5 xl:gap-2' : 'gap-1.5 sm:gap-2.5'
+            isTamil && !isFooter ? 'gap-1 sm:gap-2 lg:gap-1 xl:gap-1.5' : 'gap-1.5 sm:gap-2.5'
           }`}
         >
           {/* Subtle vertical divider */}
@@ -161,7 +161,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
                 isFooter
                   ? 'w-12 h-12 sm:w-14 sm:h-14'
                   : isTamil
-                    ? 'w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-9 lg:h-9 xl:w-12 xl:h-12 2xl:w-[52px] 2xl:h-[52px]'
+                    ? 'w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-8 lg:h-8 xl:w-10 xl:h-10 2xl:w-[50px] 2xl:h-[50px]'
                     : 'w-10 h-10 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'
               }
             />
