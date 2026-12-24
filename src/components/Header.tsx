@@ -16,6 +16,7 @@ export const Header: React.FC = () => {
   const [isMobileServicesExpanded, setIsMobileServicesExpanded] = useState(false);
   const location = useLocation();
   const { language } = useLanguage();
+  const isTamil = language === 'ta';
   const h = UI_TEXT[language].header;
   const c = UI_TEXT[language].common;
   const { hospitalInfo } = useLocalizedHospitalData();
@@ -84,16 +85,36 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className={`px-3 sm:px-6 lg:px-8 transition-all duration-200 ${isScrolled ? 'py-2.5 shadow-md' : 'py-3.5 sm:py-5'}`}>
-        <div className="max-w-[1480px] mx-auto flex items-center justify-between gap-2 lg:gap-4 xl:gap-5">
+      <div
+        className={`transition-all duration-200 ${
+          isTamil
+            ? `px-2.5 sm:px-5 lg:px-3 xl:px-6 ${isScrolled ? 'py-2 shadow-md' : 'py-2.5 sm:py-4'}`
+            : `px-3 sm:px-6 lg:px-8 ${isScrolled ? 'py-2.5 shadow-md' : 'py-3.5 sm:py-5'}`
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between ${
+            isTamil
+              ? 'max-w-[1560px] gap-1.5 lg:gap-2 xl:gap-4'
+              : 'max-w-[1480px] gap-2 lg:gap-4 xl:gap-5'
+          }`}
+        >
           {/* Logo */}
           <Logo />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 flex-shrink-0">
+          <nav
+            className={`hidden lg:flex items-center space-x-0.5 xl:space-x-1 flex-shrink-0 ${
+              isTamil ? 'lg:translate-y-1.5' : ''
+            }`}
+          >
             <Link
               to="/"
-              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`${
+                isTamil
+                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  : 'px-2 xl:px-2.5 text-xs xl:text-sm'
+              } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               {h.home}
@@ -101,7 +122,11 @@ export const Header: React.FC = () => {
 
             <Link
               to="/about"
-              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`${
+                isTamil
+                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  : 'px-2 xl:px-2.5 text-xs xl:text-sm'
+              } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/about') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               {h.about}
@@ -115,7 +140,11 @@ export const Header: React.FC = () => {
             >
               <Link
                 to="/services"
-                className={`flex items-center gap-1 px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
+                className={`flex items-center gap-1 ${
+                  isTamil
+                    ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                    : 'px-2 xl:px-2.5 text-xs xl:text-sm'
+                } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${location.pathname.startsWith('/services') ||
                   location.pathname.includes('/causes') ||
                   location.pathname.includes('/fertility-evaluation') ||
                   location.pathname.includes('/endometriosis') ||
@@ -187,7 +216,11 @@ export const Header: React.FC = () => {
 
             <Link
               to="/contact"
-              className={`px-2 xl:px-2.5 py-2 rounded-md text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
+              className={`${
+                isTamil
+                  ? 'px-1 xl:px-2 2xl:px-2.5 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  : 'px-2 xl:px-2.5 text-xs xl:text-sm'
+              } py-2 rounded-md font-semibold whitespace-nowrap transition-colors ${isActive('/contact') ? 'text-[#B51B83] bg-pink-50' : 'text-[#30323A] hover:text-[#1538B8] hover:bg-slate-50'
                 }`}
             >
               {h.contact}
@@ -195,13 +228,21 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Action CTAs + Desktop Language Switcher */}
-          <div className="hidden sm:flex items-center gap-2 xl:gap-3 flex-shrink-0">
+          <div
+            className={`hidden sm:flex items-center flex-shrink-0 ${
+              isTamil ? 'gap-1.5 xl:gap-2.5 lg:translate-y-1.5' : 'gap-2 xl:gap-3'
+            }`}
+          >
             <LanguageSwitcher className="hidden lg:inline-flex" />
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 bg-[#B51B83] hover:bg-[#9B146E] text-white px-3 xl:px-4 py-2 rounded-lg font-bold text-xs xl:text-sm whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
+              className={`inline-flex items-center gap-1.5 bg-[#B51B83] hover:bg-[#9B146E] text-white ${
+                isTamil
+                  ? 'px-2 xl:px-3.5 2xl:px-4 text-[10.5px] xl:text-[13px] 2xl:text-sm'
+                  : 'px-3 xl:px-4 text-xs xl:text-sm'
+              } py-2 rounded-lg font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5`}
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className={isTamil ? 'w-3.5 h-3.5 xl:w-4 xl:h-4' : 'w-4 h-4'} />
               <span>{h.bookAppointment}</span>
             </Link>
           </div>

@@ -117,7 +117,7 @@ export const Home: React.FC = () => {
 
               <p className="text-slate-600 text-base leading-relaxed">
                 {h.overviewP1Prefix ? `${h.overviewP1Prefix} ` : ''}
-                <strong className="font-bold text-slate-900">{h.heroIntroHospital}</strong>
+                <strong className="font-bold text-slate-900">{h.overviewHospital}</strong>
                 {h.overviewP1Suffix}
               </p>
 

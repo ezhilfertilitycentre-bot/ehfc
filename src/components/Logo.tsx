@@ -31,7 +31,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
   const isTamil = language === 'ta';
 
   const hospitalBrandName = isTamil
-    ? 'எழில் மருத்துவமனை மற்றும் கருத்தரிப்பு மையம்'
+    ? 'எழில் மருத்துவமனை & கருத்தரிப்பு மையம்'
     : 'EZHIL HOSPITAL & FERTILITY CENTRE';
   const doctorBrandName = isTamil ? 'டாக்டர் செந்தில்வடிவு' : 'DR.C.SENTHILVADIVU';
   const founderDesignation = isTamil ? 'நிறுவனர்' : 'Founder';
@@ -39,16 +39,25 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
   return (
     <Link
       to="/"
-      className={`inline-flex items-center gap-2.5 sm:gap-4 group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl py-1 px-1 min-w-0 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
+      className={`inline-flex items-center ${
+        isTamil && !isFooter ? 'gap-1.5 sm:gap-3 lg:gap-2 xl:gap-3' : 'gap-2.5 sm:gap-4'
+      } group focus:outline-none focus:ring-2 focus:ring-[#B51B83] rounded-xl py-1 px-1 min-w-0 ${isFooter ? 'w-full justify-between' : ''} ${className}`}
       aria-label={h.logoAria}
     >
-      <div className="flex items-center gap-2.5 sm:gap-3.5 xl:gap-4 min-w-0">
+      <div
+        className={`flex items-center min-w-0 ${
+          isTamil && !isFooter ? 'gap-2 sm:gap-3 lg:gap-2 xl:gap-3' : 'gap-2.5 sm:gap-3.5 xl:gap-4'
+        }`}
+      >
         {/* ── Official Hospital Logo Badge ── */}
         <div
-          className={`relative flex-shrink-0 ${isFooter
+          className={`relative flex-shrink-0 ${
+            isFooter
               ? 'w-14 h-14 sm:w-16 sm:h-16'
-              : 'w-12 h-12 sm:w-14 sm:h-14 xl:w-[64px] xl:h-[64px]'
-            } rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300 bg-[#B51B83] p-[3px] ring-2 ring-[#B51B83]/35`}
+              : isTamil
+                ? 'w-10 h-10 sm:w-14 sm:h-14 lg:w-10 lg:h-10 xl:w-14 xl:h-14 2xl:w-[62px] 2xl:h-[62px]'
+                : 'w-12 h-12 sm:w-14 sm:h-14 xl:w-[64px] xl:h-[64px]'
+          } rounded-full overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-300 bg-[#B51B83] p-[3px] ring-2 ring-[#B51B83]/35`}
         >
           {!allFailed ? (
             <img
@@ -79,7 +88,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
                 isTamil
                   ? isFooter
                     ? 'text-[15px] sm:text-[18px] md:text-[19px] leading-[1.25]'
-                    : 'text-[14px] sm:text-[18px] md:text-[21px] lg:text-[18px] xl:text-[21px] 2xl:text-[24px] leading-[1.25]'
+                    : 'text-[13px] sm:text-[17px] md:text-[19px] lg:text-[12px] xl:text-[clamp(16px,1.35vw,21.5px)] lg:whitespace-nowrap leading-[1.2]'
                   : `leading-[1.12] tracking-tight uppercase ${
                       isFooter
                         ? 'text-[17px] sm:text-[20px] md:text-[22px]'
@@ -103,7 +112,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             <div
               className={`font-black text-[#1538B8] mt-0.5 leading-tight ${
                 isTamil
-                  ? 'text-[12px] sm:text-[13px] xl:text-[14px]'
+                  ? 'text-[11.5px] sm:text-[13px] lg:text-[12px] xl:text-[13.5px] whitespace-nowrap'
                   : 'text-xs sm:text-[13px] xl:text-[14px] tracking-wider uppercase'
               }`}
               style={{ fontWeight: 900 }}
@@ -113,7 +122,7 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
             <div
               className={`font-extrabold text-[#B51B83] leading-tight mt-0.5 ${
                 isTamil
-                  ? 'text-[11px] sm:text-xs'
+                  ? 'text-[10.5px] sm:text-xs lg:text-[11px] xl:text-xs whitespace-nowrap'
                   : 'text-[11px] sm:text-xs tracking-widest uppercase'
               }`}
               style={{ fontWeight: 800 }}
@@ -126,7 +135,11 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
 
       {/* ── Baby-Heart Symbol — neatly aligned beside hospital name ── */}
       {showText && (
-        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div
+          className={`flex items-center flex-shrink-0 ${
+            isTamil && !isFooter ? 'gap-1 sm:gap-2 lg:gap-1.5 xl:gap-2' : 'gap-1.5 sm:gap-2.5'
+          }`}
+        >
           {/* Subtle vertical divider */}
           <div
             className="self-stretch w-px flex-shrink-0"
@@ -144,7 +157,13 @@ export const Logo: React.FC<LogoProps> = ({ variant, className = '', showText = 
           >
             <BabyHeartSymbol
               size={isFooter ? 54 : 54}
-              className={isFooter ? 'w-12 h-12 sm:w-14 sm:h-14' : 'w-10 h-10 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'}
+              className={
+                isFooter
+                  ? 'w-12 h-12 sm:w-14 sm:h-14'
+                  : isTamil
+                    ? 'w-9 h-9 sm:w-12 sm:h-12 lg:w-9 lg:h-9 xl:w-12 xl:h-12 2xl:w-[52px] 2xl:h-[52px]'
+                    : 'w-10 h-10 sm:w-12 sm:h-12 xl:w-[54px] xl:h-[54px]'
+              }
             />
           </div>
         </div>
