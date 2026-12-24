@@ -32,7 +32,13 @@ export const About: React.FC = () => {
               <Sparkles className="w-4 h-4" />
               <span>{a.establishedBadge}</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black text-[#1538B8] tracking-tight">
+            <h1
+              className={`font-black text-[#1538B8] tracking-tight ${
+                language === 'ta'
+                  ? 'text-[23px] min-[390px]:text-[26px] sm:text-5xl leading-[1.32] sm:leading-tight'
+                  : 'text-3xl sm:text-5xl'
+              }`}
+            >
               {a.heroTitle}
             </h1>
             <p className="text-slate-700 text-lg leading-relaxed font-medium">

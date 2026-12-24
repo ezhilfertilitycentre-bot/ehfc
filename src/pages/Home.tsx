@@ -49,7 +49,13 @@ export const Home: React.FC = () => {
               <span>{h.heroBadge}</span>
             </div>
 
-            <h1 className="text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-black text-[#1538B8] tracking-tight leading-[1.08] drop-shadow-xs">
+            <h1
+              className={`font-black text-[#1538B8] tracking-tight drop-shadow-xs ${
+                language === 'ta'
+                  ? 'text-[21px] min-[390px]:text-[24px] sm:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.32] sm:leading-[1.2] lg:leading-[1.15]'
+                  : 'text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.08]'
+              }`}
+            >
               {h.heroTitleLine1}<br />
               <span className="text-[#B51B83]">{h.heroTitleLine2}</span>
             </h1>
@@ -108,8 +114,14 @@ export const Home: React.FC = () => {
                 <span>{h.heritageBadge}</span>
               </div>
               
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1538B8] leading-tight">
-                <span className="font-black text-[#B51B83] bg-pink-100/90 px-3 py-0.5 rounded-xl border border-pink-200/80 inline-block mr-1 shadow-xs">
+              <h2
+                className={`font-extrabold text-[#1538B8] ${
+                  language === 'ta'
+                    ? 'text-2xl sm:text-4xl leading-[1.38] sm:leading-tight'
+                    : 'text-3xl sm:text-4xl leading-tight'
+                }`}
+              >
+                <span className="font-black text-[#B51B83] bg-pink-100/90 px-3 py-0.5 rounded-xl border border-pink-200/80 inline-block mr-1 mb-1 sm:mb-0 shadow-xs">
                   {h.welcomeWord}
                 </span>{' '}
                 {h.welcomeRest}

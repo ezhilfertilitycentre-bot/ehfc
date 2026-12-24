@@ -99,7 +99,13 @@ export const Services: React.FC = () => {
               <span>{sd.heroBadge}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white drop-shadow-md">
+            <h1
+              className={`font-black tracking-tight text-white drop-shadow-md ${
+                language === 'ta'
+                  ? 'text-[23px] min-[390px]:text-[26px] sm:text-5xl lg:text-6xl leading-[1.32] sm:leading-tight'
+                  : 'text-3xl sm:text-5xl lg:text-6xl leading-tight'
+              }`}
+            >
               {sd.heroTitle}
             </h1>
 
